@@ -32,6 +32,8 @@ export const sites = {
 export const affiliateLinks: Record<string, string> = {
   uptimerobot: "https://uptimerobot.com/?red=record",
   "better-stack": "https://betterstack.com/?ref=b-kbry",
+  "oh-dear": "https://ohdear.app/register?via=ivan",
+  hetrixtools: "https://hetrix.tools/u-571819",
 };
 
 export const affiliateDisclosure =

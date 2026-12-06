@@ -12,17 +12,16 @@ import { services } from "../src/lib/services.ts";
 import { availabilityPercent, downtimeMinutes, formatDuration, PERIODS } from "../src/lib/sla.ts";
 
 describe("affiliate links", () => {
-  it("sends only UptimeRobot and Better Stack through their tracking URLs", () => {
-    assert.deepEqual(affiliateLinks, {
-      uptimerobot: "https://uptimerobot.com/?red=record",
-      "better-stack": "https://betterstack.com/?ref=b-kbry",
-    });
-    assert.equal(relFor(true), "sponsored noopener");
-    assert.equal(relFor(false), "noopener");
+  it("sends only the four approved services through their tracking URLs", () => {
     const tracking: Record<string, string> = {
       uptimerobot: "https://uptimerobot.com/?red=record",
       "better-stack": "https://betterstack.com/?ref=b-kbry",
+      "oh-dear": "https://ohdear.app/register?via=ivan",
+      hetrixtools: "https://hetrix.tools/u-571819",
     };
+    assert.deepEqual(affiliateLinks, tracking);
+    assert.equal(relFor(true), "sponsored noopener");
+    assert.equal(relFor(false), "noopener");
     for (const service of services) {
       const link = visitLink(service);
       const expected = tracking[service.id];
