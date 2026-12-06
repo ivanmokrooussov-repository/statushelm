@@ -1,17 +1,26 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { comparisons } from "../../lib/comparisons";
+import { comparisonTopic, comparisons } from "../../lib/comparisons";
 import { serviceById } from "../../lib/services";
+const groups = [
+  ["Hosting", comparisons.filter((pair) => comparisonTopic(pair) === "hosting")],
+  ["Monitoring and status pages", comparisons.filter((pair) => comparisonTopic(pair) === "monitoring")],
+] as const;
 ---
 <Base title="Compare monitoring and hosting | StatusHelm" description="Side-by-side comparisons of uptime tools and hosts. Each page repeats the facts from the vendors' own pages. No winner is picked.">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Compare</span></nav>
   <h1>Compare two services</h1>
-  <p class="lede">Each page puts two rows side by side. It is not a test, a ranking, or a price quote.</p>
-  <ul class="guide-list">
-    {comparisons.map((pair) => {
-      const left = serviceById.get(pair.left)!;
-      const right = serviceById.get(pair.right)!;
-      return <li><a href={`/compare/${pair.slug}/`}><strong>{left.name} vs {right.name}</strong><span>{pair.lede}</span></a></li>;
-    })}
-  </ul>
+  <p class="lede">Each page puts two rows side by side. It is not a test, a ranking, or a price quote. A starting price is repeated only when the vendor's pricing page listed one.</p>
+  {groups.map(([label, pairs]) => (
+    <section>
+      <h2>{label}</h2>
+      <ul class="guide-list">
+        {pairs.map((pair) => {
+          const left = serviceById.get(pair.left)!;
+          const right = serviceById.get(pair.right)!;
+          return <li><a href={`/compare/${pair.slug}/`}><strong>{left.name} vs {right.name}</strong><span>{pair.lede}</span></a></li>;
+        })}
+      </ul>
+    </section>
+  ))}
 </Base>

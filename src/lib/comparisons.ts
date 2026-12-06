@@ -1,3 +1,4 @@
+import { hostingCategoryNames } from "./categories.ts";
 import { requireService } from "./services.ts";
 
 export interface Comparison {
@@ -135,7 +136,174 @@ export const comparisons: Comparison[] = [
     description: "Hostinger and Namecheap shared hosting compared on whether a free plan was shown.",
     lede: "Hostinger's homepage advertises hosting plans and a free domain with selected plans. It did not show a free hosting plan. Namecheap's shared hosting page offers 30 days at no charge, one subscription per account, and marks that offer limited time.",
   },
+  {
+    slug: "hetzner-vs-ovhcloud",
+    left: "hetzner",
+    right: "ovhcloud",
+    description: "Hetzner Cloud and OVHcloud VPS compared on the starting price and locations their pages listed.",
+    lede: "Hetzner's pricing page lists Regular Performance shared servers from a monthly maximum of EUR 5.49 excluding VAT, and the locations doc names Germany, Finland, the United States, and Singapore. OVHcloud's English VPS page lists VPS-1 from USD 4.54 a month and says a daily backup is included. It did not print a full city list in the text we kept.",
+  },
+  {
+    slug: "hetzner-vs-scaleway",
+    left: "hetzner",
+    right: "scaleway",
+    description: "Hetzner Cloud and Scaleway compared on European virtual servers and the starting prices their pages showed.",
+    lede: "Both sell virtual servers in Europe. Hetzner also lists sites in the United States and Singapore, at different prices. Scaleway's availability page lists Paris, Amsterdam, Warsaw, and Milan. Scaleway's smallest listed instance is about EUR 0.43 a month before tax, and the page says storage and a public IPv4 are extra.",
+  },
+  {
+    slug: "hetzner-vs-contabo",
+    left: "hetzner",
+    right: "contabo",
+    description: "Hetzner Cloud and Contabo Cloud VPS compared on what each pricing page showed.",
+    lede: "Hetzner lists a monthly maximum from EUR 5.49 excluding VAT for Regular Performance shared servers. Contabo shows Cloud VPS 4 at EUR 4.40 a month excluding VAT for the first 24 months, and says a setup fee applies on a monthly contract. Contabo's locations page names Germany, three US regions, the UK, Singapore, Tokyo, Sydney, and India.",
+  },
+  {
+    slug: "hetzner-vs-upcloud",
+    left: "hetzner",
+    right: "upcloud",
+    description: "Hetzner Cloud and UpCloud compared on starting price and listed data centers.",
+    lede: "Hetzner's European starting figure is EUR 5.49 a month excluding VAT for Regular Performance. UpCloud's Starter table lists 1 GB at USD 3.50 a month, limited to five of that size, with prices excluding tax. UpCloud's data-center page lists sites in Europe, the United States, Singapore, and Sydney.",
+  },
+  {
+    slug: "digitalocean-vs-linode",
+    left: "digitalocean",
+    right: "linode",
+    description: "DigitalOcean and Akamai Cloud (Linode) compared on free allowances and whether a starting price was on the page.",
+    lede: "DigitalOcean's Droplet page lists a Basic Droplet at USD 4 a month, and the general pricing page says 3 static sites are free. Akamai's Linode pricing page describes paid compute and did not show a free virtual machine or a clear starting price in the text we kept. Both list data centers in Europe, North America, and Asia-Pacific.",
+  },
+  {
+    slug: "digitalocean-vs-lightsail",
+    left: "digitalocean",
+    right: "lightsail",
+    description: "DigitalOcean Droplets and Amazon Lightsail compared on the smallest bundles their pricing pages listed.",
+    lede: "DigitalOcean lists a Basic Droplet at USD 4 a month and says 3 static sites are free. Lightsail lists a Linux bundle with a public IPv4 address at USD 5 a month, and an IPv6-only bundle at USD 3.50. Lightsail's page says a free start exists under the AWS Free Tier but does not spell out the allowance.",
+  },
+  {
+    slug: "vultr-vs-upcloud",
+    left: "vultr",
+    right: "upcloud",
+    description: "Vultr and UpCloud compared on the smallest paid servers and the cities each page listed.",
+    lede: "Vultr lists a shared-CPU plan at USD 3.50 a month, and an IPv6-only plan at USD 2.50, across 34 named regions. UpCloud lists a 1 GB Starter server at USD 3.50 a month, limited to five of that size, in the cities on its data-center page. Neither page showed a free virtual machine.",
+  },
+  {
+    slug: "ovhcloud-vs-scaleway",
+    left: "ovhcloud",
+    right: "scaleway",
+    description: "OVHcloud VPS and Scaleway instances compared on the starting prices and location notes their pages gave.",
+    lede: "OVHcloud lists VPS-1 from USD 4.54 a month with a daily backup included, and did not print a full city list in the text we kept. Scaleway lists instances in Paris, Amsterdam, Warsaw, and Milan. Its smallest listed price is about EUR 0.43 a month before tax, with storage and a public IPv4 extra.",
+  },
+  {
+    slug: "scaleway-vs-upcloud",
+    left: "scaleway",
+    right: "upcloud",
+    description: "Scaleway and UpCloud compared on where the servers are and what the smallest listed price includes.",
+    lede: "Scaleway's availability page is Europe only: Paris, Amsterdam, Warsaw, and Milan. UpCloud lists those kinds of cities plus the United States, Singapore, and Sydney. Scaleway's smallest figure excludes storage and a public IPv4. UpCloud's USD 3.50 Starter plan lists 10 GB of storage and says IPv4 is included.",
+  },
+  {
+    slug: "contabo-vs-ovhcloud",
+    left: "contabo",
+    right: "ovhcloud",
+    description: "Contabo and OVHcloud VPS compared on the entry plan each page showed.",
+    lede: "Contabo shows Cloud VPS 4 at EUR 4.40 a month excluding VAT for a 24-month term, with a setup fee called out for monthly contracts. OVHcloud lists VPS-1 from USD 4.54 a month and says the daily backup is included. Contabo names its cities. OVHcloud's VPS page did not print a full city list in the text we kept.",
+  },
+  {
+    slug: "lightsail-vs-vultr",
+    left: "lightsail",
+    right: "vultr",
+    description: "Amazon Lightsail and Vultr compared on the smallest server prices and the regions their pages named.",
+    lede: "Lightsail's smallest Linux bundle with a public IPv4 address is USD 5 a month, with transfer that is halved in some named regions. Vultr lists USD 3.50 a month for a smaller shared-CPU plan, and says some locations are priced differently. Vultr's region page names 34 cities. Lightsail's pricing page names its own region list.",
+  },
+  {
+    slug: "oracle-cloud-vs-hetzner",
+    left: "oracle-cloud",
+    right: "hetzner",
+    description: "Oracle Cloud Free Tier and Hetzner Cloud compared on a free virtual machine versus a paid one.",
+    lede: "Oracle's Always Free docs describe AMD micro VMs and an Arm allowance in the account's home region, after a card check, and say an idle free instance may be reclaimed. Hetzner did not show a free server. Its pricing page starts at a paid monthly figure and names Germany, Finland, the United States, and Singapore.",
+  },
+  {
+    slug: "netlify-vs-cloudflare",
+    left: "netlify",
+    right: "cloudflare",
+    description: "Netlify and Cloudflare compared on the free allowances their pricing pages published.",
+    lede: "Netlify's Free plan is a 300 credit allowance, with bandwidth and deploys charged in credits, and a global CDN. Cloudflare's Workers Free plan lists 100,000 requests a day and says static asset requests are free and unlimited. Neither page listed cities.",
+  },
+  {
+    slug: "cloudflare-vs-github-pages",
+    left: "cloudflare",
+    right: "github-pages",
+    description: "Cloudflare and GitHub Pages compared on free static hosting and the limits each docs page listed.",
+    lede: "Both can publish a static site at no monthly charge. Cloudflare says static asset requests are free and unlimited, with a separate request quota when you add Workers. GitHub Pages limits a published site to 1 GB and sets a soft bandwidth limit of 100 GB a month, and says it is not for a store or commercial software as a service.",
+  },
+  {
+    slug: "vercel-vs-render",
+    left: "vercel",
+    right: "render",
+    description: "Vercel and Render compared on free plans, the first paid price, and where each page says the app runs.",
+    lede: "Vercel Hobby is no monthly charge, with 100 GB of fast data transfer and 1 million CDN requests listed for the month, on a global network. Pro is USD 20 a month. Render's Hobby workspace is no monthly charge plus compute, with a Free instance at 512 MB RAM and a first paid web size at USD 7 a month. Render names Oregon, Ohio, Virginia, Frankfurt, and Singapore for services.",
+  },
+  {
+    slug: "render-vs-railway",
+    left: "render",
+    right: "railway",
+    description: "Render and Railway compared on free app hosting and the cities each docs page listed.",
+    lede: "Render lists a free web instance with 512 MB RAM and a free Postgres size, on a Hobby workspace with no monthly fee. Railway's Free plan includes 5 US dollars of usage a month and sleeps services that have no outbound traffic. Railway names California, Virginia, Amsterdam, and Singapore. Render names Oregon, Ohio, Virginia, Frankfurt, and Singapore.",
+  },
+  {
+    slug: "fly-io-vs-railway",
+    left: "fly-io",
+    right: "railway",
+    description: "Fly.io and Railway compared on the free usage allowances their pricing pages described.",
+    lede: "Fly.io's docs say a new account starts with 1 US dollar of credit and no card, then 5 US dollars of usage a month after a card is added. Railway's Free plan includes 5 US dollars of usage a month with no card, and services sleep when they send no outbound traffic. Both name regions in Europe, North America, and Asia-Pacific.",
+  },
+  {
+    slug: "railway-vs-koyeb",
+    left: "railway",
+    right: "koyeb",
+    description: "Railway and Koyeb compared on whether a free app plan was shown.",
+    lede: "Railway's pricing page shows a Free plan with a monthly usage credit and no credit card. Koyeb's pricing page shows Pro at USD 29 a month plus compute, and a Postgres size labeled free for 5 hours. A lasting free web service was not clear on Koyeb's page, so that row stays unknown.",
+  },
+  {
+    slug: "supabase-vs-neon",
+    left: "supabase",
+    right: "neon",
+    description: "Supabase and Neon compared on the free Postgres allowances their pricing pages listed.",
+    lede: "Supabase's Free plan lists 2 active projects and 500 MB of database, and says a free project pauses after a week of inactivity. Neon's Free plan lists 100 projects, 1 GB of storage per project, and compute that scales to zero. Neon says the free plan needs no card. Both are databases, not website hosts, and both list AWS regions.",
+  },
+  {
+    slug: "siteground-vs-dreamhost",
+    left: "siteground",
+    right: "dreamhost",
+    description: "SiteGround and DreamHost shared hosting compared on the introductory prices and what each page said about locations.",
+    lede: "SiteGround shows StartUp at USD 2.99 a month for the first term, renewing at USD 17.99 a month. Its knowledge base names 11 data centers. DreamHost shows Web Hosting Launch at USD 2.89 a month for the first year, then USD 10.99. It says there are multiple data centers and does not name them.",
+  },
+  {
+    slug: "kinsta-vs-cloudways",
+    left: "kinsta",
+    right: "cloudways",
+    description: "Kinsta and Cloudways compared on managed WordPress and the starting prices their pricing pages showed.",
+    lede: "Kinsta is managed WordPress. The entry plan is shown at USD 35 a month after a first month at no charge, and the docs list 30 data centers. Cloudways manages WordPress and PHP apps on a cloud you pick. With DigitalOcean selected, the page shows USD 14 a month for a 1 GB server. Cloudways does not list its own cities.",
+  },
+  {
+    slug: "hostinger-vs-siteground",
+    left: "hostinger",
+    right: "siteground",
+    description: "Hostinger and SiteGround compared on whether a starting price and a location list were on the pages we read.",
+    lede: "Hostinger's homepage advertises paid hosting and a free domain with selected plans. Its pricing page did not return a readable price, so none is shown. A support article lists web and cloud locations in Europe, the United States, Asia, and Brazil. SiteGround prints an introductory StartUp price and names its data centers in a knowledge-base article.",
+  },
+  {
+    slug: "namecheap-vs-dreamhost",
+    left: "namecheap",
+    right: "dreamhost",
+    description: "Namecheap and DreamHost shared hosting compared on the trial and the first-year price their pages showed.",
+    lede: "Namecheap offers 30 days at no charge, one subscription per account, marked limited time, and the page we read did not name a data center. DreamHost shows a first-year price and a renewal price, and says the plan includes SSL. It mentions multiple data centers without naming the cities.",
+  },
 ];
+
+export function comparisonTopic(pair: Comparison): "hosting" | "monitoring" {
+  const left = requireService(pair.left);
+  const right = requireService(pair.right);
+  return hostingCategoryNames.has(left.category) || hostingCategoryNames.has(right.category) ? "hosting" : "monitoring";
+}
 
 for (const pair of comparisons) {
   if (pair.left === pair.right) throw new Error(`Comparison ${pair.slug} compares a service with itself`);

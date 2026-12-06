@@ -13,10 +13,13 @@ const { pair } = Astro.props;
 const left = requireService(pair.left);
 const right = requireService(pair.right);
 const both = [left, right];
+const priceText = (service: typeof left) => service.starting_price ? `${service.starting_price.summary}. ${service.starting_price.detail}` : "Not listed";
 const rows: [string, string, string][] = [
   ["Free plan", FREE_LABEL[left.free_tier], FREE_LABEL[right.free_tier]],
   ["What the page said it covers", left.free_note, right.free_note],
   ["How they charge", left.pricing_model, right.pricing_model],
+  ...(left.regions || right.regions ? [["Locations", left.regions || "Not listed", right.regions || "Not listed"] as [string, string, string]] : []),
+  ...(left.starting_price || right.starting_price ? [["Starting price", priceText(left), priceText(right)] as [string, string, string]] : []),
   ["Open source", OSS_LABEL[left.open_source], OSS_LABEL[right.open_source]],
   ["Last checked", longDate(left.date_verified), longDate(right.date_verified)],
 ];
@@ -29,7 +32,7 @@ const rows: [string, string, string][] = [
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/compare/">Compare</a> / <span>{left.name} vs {right.name}</span></nav>
   <h1>{left.name} vs {right.name}</h1>
   <p class="lede">{pair.lede}</p>
-  <p>The table is only what those pages showed. It does not pick a winner, and it does not list paid prices.</p>
+  <p>The table is only what those pages showed. It does not pick a winner. A starting price appears only when that provider's pricing page listed one.</p>
   {anyAffiliate(both) && <p class="aff-note">{affiliateDisclosure}</p>}
   <div class="table-scroll">
     <table class="tools">

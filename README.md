@@ -4,7 +4,7 @@ StatusHelm is a static website: free checks for a website's health, plus a direc
 
 The checks run in the browser. A few ask a public service (DNS-over-HTTPS, a certificate lookup, an HTTP-header lookup, or RDAP). The page names that service. If the service does not answer, the page says so.
 
-The directory facts live in `src/data/services.ts`. If a fact was not on the vendor's page, the file says `unknown`. It does not guess, and it does not store paid prices or ratings.
+The directory facts live in `src/data/services.ts`. Hosting providers are in `src/data/hosting.ts` and are merged into that list. If a fact was not on the vendor's page, the file says `unknown`. It does not guess, and it does not store ratings. A starting price is copied only when the official pricing page showed one, into `starting_price`, with no dollar sign in the file. Locations are copied only from the vendor's own page.
 
 This repository is not deployed. The site is meant to be published later at [https://statushelm.pages.dev](https://statushelm.pages.dev) by uploading the `dist` folder. Nothing in this repo turns publishing on.
 
@@ -12,7 +12,7 @@ This repository is not deployed. The site is meant to be published later at [htt
 
 1. Open `src/data/services.ts`.
 2. Find the service by its `id` (for example `uptimerobot`).
-3. Change the fields. Use `unknown` when the page did not say. Do not add a paid price or a rating.
+3. Change the fields. Use `unknown` when the page did not say. Do not add a rating. Add `starting_price` only when you copied a starting price from the official pricing page, and put that page in `source_urls`. Write the amount as `USD 4` or `EUR 5.49`, never with a `$` character. Leave the price out when the page did not show one.
 4. Set `date_verified` to the day you checked, as `YYYY-MM-DD`.
 5. Put the pages you actually opened in `source_urls`.
 6. Save, then build.
@@ -57,7 +57,8 @@ These were dropped because a static page could not get a real answer:
 - `src/pages` — the pages a visitor opens.
 - `src/components` — the header, footer, directory, and visit link.
 - `src/lib` — the rules: categories, guides, comparisons, and the check logic.
-- `src/data/services.ts` — the directory facts.
+- `src/data/services.ts` — the monitoring facts. Hosting facts are in `src/data/hosting.ts` and merged in here.
+- `src/lib/chooser.ts` — the hosting quiz. It does not store answers.
 - `src/config.ts` — the site name, the public address, the contact link, and `affiliateLinks`.
 - `public` — the icon, the share image, `robots.txt`, and the extra response headers.
 

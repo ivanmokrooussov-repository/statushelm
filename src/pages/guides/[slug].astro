@@ -12,6 +12,7 @@ export function getStaticPaths() {
 const { guide } = Astro.props;
 const list = guide.checkSlugs ? [] : guideServices(guide);
 const linkedChecks = (guide.checkSlugs ?? []).map((slug) => checks.find((check) => check.slug === slug)!);
+const alsoChecks = (guide.alsoCheckSlugs ?? []).map((slug) => checks.find((check) => check.slug === slug)!);
 const dates = [...new Set(list.map((service) => service.date_verified))].sort();
 const related = guide.related.map((slug) => guides.find((item) => item.slug === slug)!);
 ---
@@ -24,6 +25,9 @@ const related = guide.related.map((slug) => guides.find((item) => item.slug === 
   <article>
     <h1>{guide.h1}</h1>
     <p class="lede">{guide.lede}</p>
+    {guide.links && guide.links.length > 0 && (
+      <ul class="chips">{guide.links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    )}
     <aside class="toc"><strong>On this page</strong>
       <ol>
         {guide.sections.map((section, index) => <li><a href={`#s${index}`}>{section.h}</a></li>)}
@@ -47,6 +51,12 @@ const related = guide.related.map((slug) => guides.find((item) => item.slug === 
           {anyAffiliate(list) && <p class="aff-note">{affiliateDisclosure}</p>}
           <p class="small">Alphabetical. Checked {dates.map(longDate).join(", ")} against each vendor's own pages.</p>
           <ServiceTable list={list} />
+          {alsoChecks.length > 0 && (
+            <>
+              <h3>Tools on this site</h3>
+              <ul class="guide-list">{alsoChecks.map((check) => <li><a href={`/tools/${check.slug}/`}><strong>{check.name}</strong><span>{check.summary}</span></a></li>)}</ul>
+            </>
+          )}
         </>
       )}
     </section>

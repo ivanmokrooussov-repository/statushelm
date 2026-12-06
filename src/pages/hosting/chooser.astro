@@ -1,0 +1,175 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteUrl } from "../../config";
+const pageUrl = new URL("/hosting/chooser/", siteUrl).href;
+const questions = [
+  {
+    name: "site",
+    legend: "What are you putting online?",
+    options: [
+      ["static", "A static site: HTML, CSS, and images"],
+      ["blog", "A blog that is not tied to WordPress"],
+      ["wordpress", "A WordPress site"],
+      ["app", "A web app with a server or a database"],
+      ["api", "An API or backend"],
+    ],
+  },
+  {
+    name: "comfort",
+    legend: "How much of the server do you want to manage?",
+    options: [
+      ["hands-off", "I want the company to handle the server"],
+      ["some", "I can follow a guide, but I do not want a hobby"],
+      ["server", "I want a machine I control"],
+    ],
+  },
+  {
+    name: "budget",
+    legend: "What should it cost to start?",
+    options: [
+      ["free", "I need a free plan"],
+      ["low", "I want the bill to stay small"],
+      ["flexible", "I will pay more if it saves work"],
+    ],
+  },
+  {
+    name: "traffic",
+    legend: "How busy is the site?",
+    options: [
+      ["small", "Small, or not launched yet"],
+      ["growing", "Growing, but not huge"],
+      ["busy", "Already busy"],
+      ["unsure", "I am not sure"],
+    ],
+  },
+  {
+    name: "region",
+    legend: "Where should it live?",
+    options: [
+      ["europe", "Europe"],
+      ["north-america", "North America"],
+      ["anywhere", "No preference"],
+    ],
+  },
+];
+---
+<Base
+  title="Which hosting fits me? | StatusHelm"
+  description="Answer five questions and get a plain-language hosting suggestion. The chooser runs in your browser. It does not collect or store your answers."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+      { "@type": "ListItem", position: 2, name: "Hosting", item: new URL("/hosting/", siteUrl).href },
+      { "@type": "ListItem", position: 3, name: "Which hosting fits me?", item: pageUrl },
+    ],
+  }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/hosting/">Hosting</a> / <span>Which hosting fits me?</span></nav>
+  <h1>Which hosting fits me?</h1>
+  <p class="lede">Five questions. The suggestion is a reading of the directory, with the reason next to each name. This page does not send your answers anywhere and does not save them.</p>
+  <form id="chooser" class="quiz">
+    {questions.map((question, index) => (
+      <fieldset>
+        <legend>{index + 1}. {question.legend}</legend>
+        {question.options.map(([value, label]) => (
+          <label class="choice">
+            <input type="radio" name={question.name} value={value} required />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+    ))}
+    <div class="cta-row">
+      <button class="btn" type="submit">See suggestions</button>
+      <button class="btn ghost" type="reset" id="reset-chooser">Start over</button>
+    </div>
+  </form>
+  <noscript>
+    <p class="err">Turn on JavaScript to see a suggestion. The chooser still does not upload anything. You can <a href="/hosting/">browse the hosting hub</a> without it.</p>
+  </noscript>
+  <div id="chooser-result" aria-live="polite"></div>
+  <p class="small">Suggestions link to the dated provider pages. A starting price is shown there only when the vendor's pricing page listed one. <a href="/guides/vps-vs-managed-hosting/">Read the hosting types</a> or <a href="/guides/free-hosting-tiers/">the free-tier limits</a>.</p>
+</Base>
+<script>
+  import { parseAnswers, recommend } from "../../lib/chooser.ts";
+
+  const form = document.querySelector<HTMLFormElement>("#chooser");
+  const out = document.querySelector<HTMLElement>("#chooser-result");
+  if (!form || !out) throw new Error("chooser markup missing");
+
+  function clear(node: HTMLElement) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function add(parent: HTMLElement, tag: string, text?: string, className?: string): HTMLElement {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const raw: Record<string, string> = {};
+    for (const [key, value] of data.entries()) if (typeof value === "string") raw[key] = value;
+    const answers = parseAnswers(raw);
+    clear(out);
+    if (!answers) {
+      add(out, "p", "Choose one answer in each group.", "err");
+      return;
+    }
+    const result = recommend(answers);
+    const heading = add(out, "h2", "A starting point");
+    heading.id = "suggestion";
+    heading.tabIndex = -1;
+    for (const note of result.notes) add(out, "p", note);
+
+    add(out, "h3", "Kinds of hosting");
+    const types = add(out, "ul", undefined, "kind-list");
+    for (const type of result.types) {
+      const item = add(types, "li");
+      add(item, "strong", type.title);
+      add(item, "span", type.reason);
+    }
+
+    add(out, "h3", result.providers.length ? "Providers that match" : "No provider matched every answer");
+    if (result.providers.length) {
+      const list = add(out, "ul", undefined, "result-list");
+      for (const provider of result.providers) {
+        const item = add(list, "li");
+        const card = add(item, "article", undefined, "card");
+        const title = add(card, "h3");
+        const link = add(title, "a", provider.name);
+        link.setAttribute("href", provider.href);
+        const reasons = add(card, "ul");
+        for (const reason of provider.reasons) add(reasons, "li", reason);
+      }
+    }
+
+    if (result.databases.length) {
+      add(out, "h3", "A database beside the app");
+      const list = add(out, "ul", undefined, "result-list");
+      for (const provider of result.databases) {
+        const item = add(list, "li");
+        const card = add(item, "article", undefined, "card");
+        const title = add(card, "h3");
+        const link = add(title, "a", provider.name);
+        link.setAttribute("href", provider.href);
+        const reasons = add(card, "ul");
+        for (const reason of provider.reasons) add(reasons, "li", reason);
+      }
+    }
+
+    add(out, "p", "After you move, point the domain, check the certificate, and add a monitor. The DNS lookup, the certificate check, and the uptime guide are linked from the hosting guides.", "small");
+    document.getElementById("suggestion")?.focus?.();
+    document.getElementById("suggestion")?.scrollIntoView({ block: "start" });
+  });
+
+  form.addEventListener("reset", () => {
+    clear(out);
+  });
+</script>

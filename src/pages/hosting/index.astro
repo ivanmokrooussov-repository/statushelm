@@ -1,0 +1,84 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteUrl } from "../../config";
+import { categories, hostingCategoryNames } from "../../lib/categories";
+import { collections } from "../../lib/collections";
+import { comparisonTopic, comparisons } from "../../lib/comparisons";
+import { guides } from "../../lib/guides";
+import { serviceById, servicesInCategory } from "../../lib/services";
+const hostingCategories = categories.filter((category) => hostingCategoryNames.has(category.name));
+const hostingCollections = collections.filter((collection) =>
+  ["static-site", "cheap-vps-europe", "cheap-vps-north-america", "wordpress-hosting", "paas-for-beginners", "free-hosting-allowance", "managed-databases"].includes(collection.slug),
+);
+const hostingGuides = ["vps-vs-managed-hosting", "choose-hosting-for-a-small-business", "move-a-site", "point-a-domain", "free-hosting-tiers"].map((slug) => guides.find((guide) => guide.slug === slug)!);
+const hostingPairs = comparisons.filter((pair) => comparisonTopic(pair) === "hosting");
+const pageUrl = new URL("/hosting/", siteUrl).href;
+---
+<Base
+  title="Hosting hub | StatusHelm"
+  description="A plain-language hosting hub: a chooser, provider facts from each vendor's own pages, comparisons, and guides. No accounts and no stored answers."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+      { "@type": "ListItem", position: 2, name: "Hosting", item: pageUrl },
+    ],
+  }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Hosting</span></nav>
+  <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Hosting, in plain language</p>
+  <h1>Find hosting that fits the site you have.</h1>
+  <p class="lede">Five questions suggest a kind of hosting and a few providers. The reasons come from this directory. Nothing you answer is stored, and nothing is ranked.</p>
+  <div class="cta-row">
+    <a class="btn" href="/hosting/chooser/">Which hosting fits me?</a>
+    <a class="btn ghost" href="/directory/?category=Cloud%20servers">Browse cloud servers</a>
+  </div>
+  <section>
+    <h2>By kind of host</h2>
+    <ul class="cat-grid">
+      {hostingCategories.map((category) => (
+        <li>
+          <a href={`/categories/${category.slug}/`}>
+            <span class="glyph">{category.icon}</span>
+            <strong>{category.name}</strong>
+            <span>{category.summary}</span>
+            <em>{servicesInCategory(category.name).length} providers →</em>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section>
+    <h2>Best for a job</h2>
+    <p class="small">“Best for” means the provider’s own page matches the rule. The names stay alphabetical. A cheap-VPS list is not sorted by price.</p>
+    <ul class="guide-list">
+      {hostingCollections.map((collection) => (
+        <li><a href={`/collections/${collection.slug}/`}><strong>{collection.name}</strong><span>{collection.rule}</span></a></li>
+      ))}
+    </ul>
+  </section>
+  <section>
+    <h2>Guides</h2>
+    <ul class="guide-list">
+      {hostingGuides.map((guide) => (
+        <li><a href={`/guides/${guide.slug}/`}><strong>{guide.h1}</strong><span>{guide.description}</span></a></li>
+      ))}
+    </ul>
+  </section>
+  <section>
+    <h2>Side by side</h2>
+    <p class="small">{hostingPairs.length} hosting pairs. Each page repeats the two rows. It does not pick a winner. <a href="/compare/">All comparisons</a>.</p>
+    <ul class="chips">
+      {hostingPairs.map((pair) => {
+        const left = serviceById.get(pair.left)!;
+        const right = serviceById.get(pair.right)!;
+        return <li><a href={`/compare/${pair.slug}/`}>{left.name} vs {right.name}</a></li>;
+      })}
+    </ul>
+  </section>
+  <section class="block note">
+    <h2>Where the facts come from</h2>
+    <p>Each provider page names what the vendor offers, whether a free plan was shown, the locations their own page listed, and the date we read it. A starting price is copied only from the official pricing page, with that date. If the page did not show one, the row leaves it out. There are no star ratings and no speed tests. <a href="/methodology/">Read the methodology</a>.</p>
+  </section>
+</Base>

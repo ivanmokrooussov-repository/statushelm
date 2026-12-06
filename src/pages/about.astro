@@ -11,7 +11,8 @@ const dates = [...new Set(services.map((service) => service.date_verified))].sor
   <h1>About {siteName}</h1>
   <p class="lede">{siteName} is a static site: {checks.length} checks that run in the browser, and a directory of {services.length} services in {categories.length} categories. There is no account and no database.</p>
   <p>Some checks have to ask a public service, because a web page cannot see another site's DNS or certificate on its own. Those pages name the service and what is sent. They show the answer they got. They do not fill a gap with a made-up result.</p>
-  <p>Directory facts were copied from each vendor's own pages on {dates.join(", ")}. When a page did not say, the row says unknown. Tables are alphabetical. No vendor pays to be listed or to move up.</p>
+  <p>Directory facts were copied from each vendor's own pages on {dates.join(", ")}. When a page did not say, the row says unknown. A starting price is copied only when that vendor's pricing page showed one. Tables are alphabetical. No vendor pays to be listed or to move up.</p>
+  <p>The hosting chooser applies those rows to five questions. It runs in the browser. It does not store the answers.</p>
   <h2>Related sites</h2>
   <ul class="links">
     <li><a href={sites.utilityHelm} rel="noopener" target="_blank">UtilityHelm</a>, free browser tools for DNS, SEO, and everyday developer work.</li>
