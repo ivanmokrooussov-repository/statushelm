@@ -1,12 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Directory from "../components/Directory.astro";
-import { siteName } from "../config";
+import { affiliateDisclosure, siteName } from "../config";
+import { anyAffiliate } from "../lib/links";
 import { services } from "../lib/services";
 ---
 <Base wide title={`Monitoring and hosting directory | ${siteName}`} description={`${services.length} uptime, status-page, observability, and hosting services. Free-plan facts are copied from each vendor's own page, with the date.`}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Directory</span></nav>
   <h1>Directory</h1>
   <p class="lede">Alphabetical. Nobody pays to be listed or to move up. “Free plan” means the vendor’s page showed one on the date in the row. <a href="/collections/">Best-for collections</a> use those same facts. <a href="/compare/">Side-by-side comparisons</a> do not pick a winner.</p>
+  {anyAffiliate(services) && <p class="aff-note">{affiliateDisclosure}</p>}
   <Directory />
 </Base>

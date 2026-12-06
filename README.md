@@ -27,22 +27,21 @@ To add a service, copy a block, give it a new `id` (lowercase letters, numbers, 
 
 ## Add an affiliate URL
 
-Once a program approves you, the tracking URL goes only in `affiliateLinks`. Leave that object empty until then.
+Once a program approves you, the tracking URL goes only in `affiliateLinks`. Add a line for that service id. Do not remove an entry that is already there.
 
 1. Open `src/config.ts`.
 2. Under `affiliateLinks`, add a line with the service id and your tracking URL:
 
 ```ts
 export const affiliateLinks: Record<string, string> = {
-  uptimerobot: "https://example.com/your-tracking-link",
+  // keep every line that is already here
+  "another-service": "https://example.com/your-tracking-link",
 };
 ```
 
 3. Build again.
 
 The visit link for that service then uses your URL, shows a small “affiliate” label, and sets `rel="sponsored noopener"`. Services without a line keep the official URL. Alphabetical order does not change. The footer disclosure is already on every page.
-
-Leave `affiliateLinks` empty if you have no tracking URL yet. That is how this project starts.
 
 ## Checks that did not make it in
 

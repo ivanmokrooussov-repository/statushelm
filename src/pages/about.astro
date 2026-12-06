@@ -24,6 +24,6 @@ const dates = [...new Set(services.map((service) => service.date_verified))].sor
   </ul>
   <h2>Corrections</h2>
   <p>If a fact is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>. The row is updated only after that page is checked again.</p>
-  <p>{affiliateDisclosure} Current links are listed on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page. In this build, visit buttons go to the vendor's own site.</p>
+  <p>{affiliateDisclosure} Current links are listed on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page. A service with no entry there keeps the vendor's own site.</p>
   <p>{siteName} is not affiliated with Cloudflare, Google, IANA, HackerTarget, networkcalc, or the companies in the directory. Their names appear because the checks use their public interfaces, or because the directory describes their products.</p>
 </Base>

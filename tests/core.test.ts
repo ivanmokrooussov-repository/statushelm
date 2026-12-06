@@ -5,20 +5,30 @@ import { comparisons } from "../src/lib/comparisons.ts";
 import { reviewHeaders } from "../src/lib/headers.ts";
 import { parsePublicHost, parsePublicUrl } from "../src/lib/hosts.ts";
 import { parseHeaderDump } from "../src/lib/httpdump.ts";
-import { visitLink } from "../src/lib/links.ts";
+import { relFor, visitLink } from "../src/lib/links.ts";
 import { incidentMarkdown } from "../src/lib/postmortem.ts";
 import { decidePath, parseRobots, summarizeSitemap } from "../src/lib/robots.ts";
 import { services } from "../src/lib/services.ts";
 import { availabilityPercent, downtimeMinutes, formatDuration, PERIODS } from "../src/lib/sla.ts";
 
 describe("affiliate links", () => {
-  it("keeps the earning map empty and falls back to the official URL", () => {
-    assert.deepEqual(affiliateLinks, {});
+  it("sends only UptimeRobot through its tracking URL", () => {
+    assert.deepEqual(affiliateLinks, {
+      uptimerobot: "https://uptimerobot.com/?red=record",
+    });
+    assert.equal(relFor(true), "sponsored noopener");
+    assert.equal(relFor(false), "noopener");
     for (const service of services) {
       const link = visitLink(service);
-      assert.equal(link.affiliate, false);
-      assert.equal(link.href, service.official_url);
-      assert.equal(new URL(link.href).search, "");
+      if (service.id === "uptimerobot") {
+        assert.equal(link.affiliate, true);
+        assert.equal(link.href, "https://uptimerobot.com/?red=record");
+        assert.equal(new URL(link.href).search, "?red=record");
+      } else {
+        assert.equal(link.affiliate, false);
+        assert.equal(link.href, service.official_url);
+        assert.equal(new URL(link.href).search, "");
+      }
     }
   });
 });
