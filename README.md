@@ -27,14 +27,14 @@ To add a service, copy a block, give it a new `id` (lowercase letters, numbers, 
 
 ## Add an affiliate URL
 
-Once a program approves you, the tracking URL goes only in `affiliateLinks`. `uptimerobot` and `better-stack` already have lines. Add a line for the next service id. Do not remove an entry that is already there, and do not copy a tracking URL into any other file.
+Once a program approves you, the tracking URL goes only in `affiliateLinks`. `uptimerobot`, `better-stack`, `oh-dear`, and `hetrixtools` already have lines. Add a line for the next service id. Do not remove an entry that is already there, and do not copy a tracking URL into any other file.
 
 1. Open `src/config.ts`.
 2. Under `affiliateLinks`, add a line with the service id and your tracking URL:
 
 ```ts
 export const affiliateLinks: Record<string, string> = {
-  // uptimerobot and better-stack stay as they are
+  // uptimerobot, better-stack, oh-dear, and hetrixtools stay as they are
   "another-service": "https://example.com/your-tracking-link",
 };
 ```
