@@ -5,20 +5,36 @@ import { comparisons } from "../src/lib/comparisons.ts";
 import { reviewHeaders } from "../src/lib/headers.ts";
 import { parsePublicHost, parsePublicUrl } from "../src/lib/hosts.ts";
 import { parseHeaderDump } from "../src/lib/httpdump.ts";
-import { visitLink } from "../src/lib/links.ts";
+import { relFor, visitLink } from "../src/lib/links.ts";
 import { incidentMarkdown } from "../src/lib/postmortem.ts";
 import { decidePath, parseRobots, summarizeSitemap } from "../src/lib/robots.ts";
 import { services } from "../src/lib/services.ts";
 import { availabilityPercent, downtimeMinutes, formatDuration, PERIODS } from "../src/lib/sla.ts";
 
 describe("affiliate links", () => {
-  it("keeps the earning map empty and falls back to the official URL", () => {
-    assert.deepEqual(affiliateLinks, {});
+  it("sends only UptimeRobot and Better Stack through their tracking URLs", () => {
+    assert.deepEqual(affiliateLinks, {
+      uptimerobot: "https://uptimerobot.com/?red=record",
+      "better-stack": "https://betterstack.com/?ref=b-kbry",
+    });
+    assert.equal(relFor(true), "sponsored noopener");
+    assert.equal(relFor(false), "noopener");
+    const tracking: Record<string, string> = {
+      uptimerobot: "https://uptimerobot.com/?red=record",
+      "better-stack": "https://betterstack.com/?ref=b-kbry",
+    };
     for (const service of services) {
       const link = visitLink(service);
-      assert.equal(link.affiliate, false);
-      assert.equal(link.href, service.official_url);
-      assert.equal(new URL(link.href).search, "");
+      const expected = tracking[service.id];
+      if (expected) {
+        assert.equal(link.affiliate, true);
+        assert.equal(link.href, expected);
+        assert.equal(new URL(link.href).search, new URL(expected).search);
+      } else {
+        assert.equal(link.affiliate, false);
+        assert.equal(link.href, service.official_url);
+        assert.equal(new URL(link.href).search, "");
+      }
     }
   });
 });

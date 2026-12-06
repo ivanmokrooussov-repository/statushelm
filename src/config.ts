@@ -24,13 +24,15 @@ export const sites = {
 } as const;
 
 /**
- * Tracking URLs. Empty on purpose: every visit button uses the vendor's own
- * address, with no tracking parameters added by this site.
- *
- * Example, after a program approves you:
- *   uptimerobot: "https://example.com/your-tracking-link",
+ * Tracking URLs, keyed by the service id. A service with no line keeps the
+ * vendor's own address, with no tracking parameters added by this site.
+ * Do not put a tracking URL in the data file, and do not add query parameters
+ * beyond what the program gave you.
  */
-export const affiliateLinks: Record<string, string> = {};
+export const affiliateLinks: Record<string, string> = {
+  uptimerobot: "https://uptimerobot.com/?red=record",
+  "better-stack": "https://betterstack.com/?ref=b-kbry",
+};
 
 export const affiliateDisclosure =
   "Some links may be affiliate links. If you buy through one, StatusHelm may earn a commission at no extra cost to you. It never changes the alphabetical order or the facts on the page.";
