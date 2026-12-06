@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteName, siteUrl, tagline } from "../config";
+import { categories } from "../lib/categories";
+import { checks } from "../lib/checks";
+import { collections } from "../lib/collections";
+import { guides } from "../lib/guides";
+import { services, servicesInCategory } from "../lib/services";
+const free = services.filter((service) => service.free_tier === "yes").length;
+const featuredGuides = ["set-up-free-uptime-monitoring", "make-a-status-page", "when-a-site-is-down", "vps-vs-managed-hosting"].map((slug) => guides.find((guide) => guide.slug === slug)!);
+---
+<Base
+  title={`${siteName}: free website checks and a monitoring directory`}
+  description={`${tagline}. DNS, certificate, and HTTP checks run in your browser. The directory copies free-plan facts from each vendor's own page.`}
+  jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: siteName, url: siteUrl, description: tagline }}
+>
+  <section class="hero">
+    <div>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Free, in your browser</p>
+      <h1>See if a website is healthy, and what to do next.</h1>
+      <p class="lede">{tagline}. {checks.length} checks, no account. {services.length} monitoring and hosting services, listed from their own pages, in alphabetical order.</p>
+      <div class="cta-row">
+        <a class="btn" href="/tools/http-check/">Check a website</a>
+        <a class="btn ghost" href="/directory/">Browse the directory</a>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>example.com</span></div>
+      <pre><span class="ok">●</span>  name answers
+<span class="ok">●</span>  certificate date
+<span class="ok">●</span>  status line from a lookup
+<span class="dim">●</span>  code hidden if the site blocks it</pre>
+    </div>
+  </section>
+  <ul class="stats">
+    <li><b>{checks.length}</b> browser checks</li>
+    <li><b>{services.length}</b> services listed</li>
+    <li><b>{free}</b> with a free plan</li>
+    <li><b>0</b> paid placements</li>
+  </ul>
+  <section class="block">
+    <h2>Check a site</h2>
+    <ul class="cat-grid">
+      {checks.map((check) => (
+        <li><a href={`/tools/${check.slug}/`}><strong>{check.name}</strong><span>{check.summary}</span><em>Open the check →</em></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Browse by job</h2>
+    <ul class="cat-grid">
+      {categories.map((category) => (
+        <li><a href={`/categories/${category.slug}/`}><span class="glyph">{category.icon}</span><strong>{category.name}</strong><span>{category.summary}</span><em>{servicesInCategory(category.name).length} services →</em></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Best for a specific job</h2>
+    <p class="small">“Best for” means the vendor’s own page matches the rule on that collection. It is not a score.</p>
+    <ul class="guide-list">
+      {collections.map((collection) => (
+        <li><a href={`/collections/${collection.slug}/`}><strong>{collection.name}</strong><span>{collection.rule}</span></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Guides</h2>
+    <ul class="guide-list">
+      {featuredGuides.map((guide) => (
+        <li><a href={`/guides/${guide.slug}/`}><strong>{guide.h1}</strong><span>{guide.description}</span></a></li>
+      ))}
+    </ul>
+    <p><a href="/guides/">All {guides.length} guides →</a></p>
+  </section>
+  <section class="block note">
+    <h2>How the directory stays honest</h2>
+    <p>A fact is copied only when it was on the vendor’s page on the date shown. If the page did not say, the row says unknown. There are no star ratings and no prices for paid plans. Order is alphabetical. <a href="/methodology/">Read the methodology</a>.</p>
+  </section>
+</Base>

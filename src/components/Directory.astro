@@ -1,0 +1,74 @@
+---
+import Visit from "./Visit.astro";
+import { categories, categoryByName } from "../lib/categories";
+import { FREE_LABEL, OSS_LABEL, longDate } from "../lib/format";
+import { services } from "../lib/services";
+---
+<section class="directory" aria-labelledby="dir-h">
+  <h2 id="dir-h" class="sr-only">Filter the directory</h2>
+  <form class="filters" role="search">
+    <label class="f-search"><span>Search</span><input id="q" type="search" placeholder="Try “status page”, “VPS”, “cron”" autocomplete="off" /></label>
+    <label><span>Category</span>
+      <select id="cat"><option value="">All categories</option>{categories.map((category) => <option value={category.name}>{category.name}</option>)}</select>
+    </label>
+    <label><span>Free plan</span>
+      <select id="free"><option value="">Any</option><option value="yes">Free plan</option><option value="trial_only">Trial only</option><option value="no">No free plan found</option><option value="unknown">Unknown</option></select>
+    </label>
+    <label class="f-check"><input id="oss" type="checkbox" /> <span>Open source only</span></label>
+  </form>
+  <p class="count" aria-live="polite"><span id="shown">{services.length}</span> of {services.length} services · alphabetical</p>
+  <ul class="cards" id="cards">
+    {services.map((service) => {
+      const category = categoryByName(service.category)!;
+      return (
+        <li class="card" data-cat={service.category} data-free={service.free_tier} data-oss={service.open_source}
+            data-text={`${service.name} ${service.category} ${service.description} ${service.free_note}`.toLowerCase()}>
+          <div class="card-top">
+            <span class="glyph" aria-hidden="true">{category.icon}</span>
+            <div>
+              <h3><a href={`/services/${service.id}/`}>{service.name}</a></h3>
+              <a class="pill cat" href={`/categories/${category.slug}/`}>{service.category}</a>
+            </div>
+          </div>
+          <p>{service.description}</p>
+          <dl class="facts">
+            <div><dt>Free?</dt><dd><span class={`pill free-${service.free_tier}`}>{FREE_LABEL[service.free_tier]}</span></dd></div>
+            <div><dt>Open source</dt><dd>{OSS_LABEL[service.open_source]}</dd></div>
+            <div class="span"><dt>Checked</dt><dd>{longDate(service.date_verified)}</dd></div>
+          </dl>
+          <div class="card-foot"><a href={`/services/${service.id}/`}>Facts and sources</a><Visit service={service} /></div>
+        </li>
+      );
+    })}
+  </ul>
+  <p id="none" class="none" hidden>No services match those filters. <button type="button" id="reset">Clear filters</button></p>
+</section>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+<script is:inline>
+  const q = document.getElementById("q");
+  const cat = document.getElementById("cat");
+  const free = document.getElementById("free");
+  const oss = document.getElementById("oss");
+  const cards = [...document.querySelectorAll("#cards .card")];
+  const params = new URLSearchParams(location.search);
+  if (params.get("category") && cat) cat.value = params.get("category");
+  if (params.get("q") && q) q.value = params.get("q");
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const card of cards) {
+      const ok = (!term || card.dataset.text.includes(term)) && (!cat.value || card.dataset.cat === cat.value) &&
+        (!free.value || card.dataset.free === free.value) && (!oss.checked || card.dataset.oss === "yes");
+      card.hidden = !ok;
+      if (ok) n++;
+    }
+    document.getElementById("shown").textContent = String(n);
+    document.getElementById("none").hidden = n > 0;
+  }
+  [q, cat, free, oss].forEach((el) => el.addEventListener("input", apply));
+  document.getElementById("reset").addEventListener("click", () => { q.value = ""; cat.value = ""; free.value = ""; oss.checked = false; apply(); });
+  q.form.addEventListener("submit", (event) => event.preventDefault());
+  apply();
+</script>

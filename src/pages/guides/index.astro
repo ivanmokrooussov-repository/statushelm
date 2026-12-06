@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import { guides } from "../../lib/guides";
+---
+<Base title="Guides | StatusHelm" description="Plain-language guides to uptime monitoring, status pages, outages, and choosing hosting.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Guides</span></nav>
+  <h1>Guides</h1>
+  <p class="lede">Short explanations in ordinary language. They link to the checks and to the directory rows, which carry the dates and the sources.</p>
+  <ul class="guide-list">
+    {guides.map((guide) => (
+      <li><a href={`/guides/${guide.slug}/`}><strong>{guide.h1}</strong><span>{guide.description}</span></a></li>
+    ))}
+  </ul>
+</Base>

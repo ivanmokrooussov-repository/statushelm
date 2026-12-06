@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import { categories } from "../../lib/categories";
+import { servicesInCategory } from "../../lib/services";
+---
+<Base title="Categories | StatusHelm" description="Uptime monitoring, status pages, observability, cloud servers, app hosting, and shared hosting.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Categories</span></nav>
+  <h1>Categories</h1>
+  <ul class="cat-grid">
+    {categories.map((category) => (
+      <li><a href={`/categories/${category.slug}/`}><span class="glyph">{category.icon}</span><strong>{category.name}</strong><span>{category.summary}</span><em>{servicesInCategory(category.name).length} services →</em></a></li>
+    ))}
+  </ul>
+</Base>

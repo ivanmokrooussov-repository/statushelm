@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import ServiceTable from "../../components/ServiceTable.astro";
+import { affiliateDisclosure } from "../../config";
+import { anyAffiliate } from "../../lib/links";
+import { services, servicesInCategory } from "../../lib/services";
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { id: service.id }, props: { service } }));
+}
+const { service } = Astro.props;
+const others = servicesInCategory(service.category).filter((item) => item.id !== service.id);
+---
+<Base title={`${service.name} alternatives | StatusHelm`} description={`Other ${service.category.toLowerCase()} services in the StatusHelm directory, in alphabetical order. Not a ranking.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/services/${service.id}/`}>{service.name}</a> / <span>Alternatives</span></nav>
+  <h1>{service.name} alternatives</h1>
+  <p class="lede">These are the other {service.category.toLowerCase()} services in this directory, in alphabetical order. This is not a claim that they replace {service.name}, and it is not a ranking.</p>
+  <p><a href={`/services/${service.id}/`}>Back to {service.name}</a></p>
+  {anyAffiliate(others) && <p class="aff-note">{affiliateDisclosure}</p>}
+  <ServiceTable list={others} />
+</Base>

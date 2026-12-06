@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import Visit from "../../components/Visit.astro";
+import { affiliateDisclosure, siteUrl } from "../../config";
+import { categoryByName } from "../../lib/categories";
+import { comparisons } from "../../lib/comparisons";
+import { FREE_LABEL, OSS_LABEL, longDate, sourceLabel } from "../../lib/format";
+import { anyAffiliate } from "../../lib/links";
+import { services, servicesInCategory } from "../../lib/services";
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { id: service.id }, props: { service } }));
+}
+const { service } = Astro.props;
+const category = categoryByName(service.category)!;
+const others = servicesInCategory(service.category).filter((item) => item.id !== service.id);
+const pairs = comparisons.filter((pair) => pair.left === service.id || pair.right === service.id);
+const pageUrl = new URL(`/services/${service.id}/`, siteUrl).href;
+---
+<Base
+  title={`${service.name}: free plan and sources | StatusHelm`}
+  description={`${service.description} Checked ${longDate(service.date_verified)}.`}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+      { "@type": "ListItem", position: 2, name: category.name, item: new URL(`/categories/${category.slug}/`, siteUrl).href },
+      { "@type": "ListItem", position: 3, name: service.name, item: pageUrl },
+    ],
+  }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/categories/${category.slug}/`}>{category.name}</a> / <span>{service.name}</span></nav>
+  <div class="tool-head">
+    <span class="glyph" aria-hidden="true">{category.icon}</span>
+    <div><h1>{service.name}</h1><p class="lede">{service.description}</p></div>
+  </div>
+  {anyAffiliate([service]) && <p class="aff-note">{affiliateDisclosure}</p>}
+  <p><Visit service={service} /></p>
+  <table class="facts-table">
+    <caption>What the vendor's pages showed on {longDate(service.date_verified)}</caption>
+    <tbody>
+      <tr><th scope="row">Free plan</th><td><span class={`pill free-${service.free_tier}`}>{FREE_LABEL[service.free_tier]}</span></td></tr>
+      <tr><th scope="row">What it covers</th><td>{service.free_note}</td></tr>
+      <tr><th scope="row">How they charge</th><td>{service.pricing_model}</td></tr>
+      <tr><th scope="row">Open source</th><td>{OSS_LABEL[service.open_source]}</td></tr>
+      {service.repo_url && <tr><th scope="row">Code</th><td><a href={service.repo_url} rel="noopener" target="_blank">{sourceLabel(service.repo_url)}</a></td></tr>}
+      <tr><th scope="row">Last checked</th><td>{longDate(service.date_verified)}</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Paid prices are not copied. Confirm the current plan on the vendor’s site before you buy. <a href="/methodology/">How we check</a>.</p>
+  <h2>Pages checked</h2>
+  <ul class="links">{service.source_urls.map((url) => <li><a href={url} rel="noopener nofollow" target="_blank">{sourceLabel(url)}</a></li>)}</ul>
+  <p><a href={`/alternatives/${service.id}/`}>Alternatives to {service.name}</a></p>
+  {pairs.length > 0 && (
+    <>
+      <h2>Side by side</h2>
+      <ul class="chips">{pairs.map((pair) => {
+        const otherId = pair.left === service.id ? pair.right : pair.left;
+        const other = services.find((item) => item.id === otherId)!;
+        return <li><a href={`/compare/${pair.slug}/`}>{service.name} vs {other.name}</a></li>;
+      })}</ul>
+    </>
+  )}
+  {others.length > 0 && (
+    <>
+      <h2>More in {category.name}</h2>
+      <ul class="chips">{others.map((item) => <li><a href={`/services/${item.id}/`}>{item.name}</a></li>)}</ul>
+    </>
+  )}
+</Base>

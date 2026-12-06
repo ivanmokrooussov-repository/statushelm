@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import ServiceTable from "../../components/ServiceTable.astro";
+import { affiliateDisclosure, siteUrl } from "../../config";
+import { checks } from "../../lib/checks";
+import { guideServices, guides } from "../../lib/guides";
+import { anyAffiliate } from "../../lib/links";
+import { longDate } from "../../lib/format";
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const list = guide.checkSlugs ? [] : guideServices(guide);
+const linkedChecks = (guide.checkSlugs ?? []).map((slug) => checks.find((check) => check.slug === slug)!);
+const dates = [...new Set(list.map((service) => service.date_verified))].sort();
+const related = guide.related.map((slug) => guides.find((item) => item.slug === slug)!);
+---
+<Base
+  title={guide.title}
+  description={guide.description}
+  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: guide.h1, description: guide.description, dateModified: dates.at(-1) ?? "2026-12-06", mainEntityOfPage: new URL(`/guides/${guide.slug}/`, siteUrl).href }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{guide.h1}</span></nav>
+  <article>
+    <h1>{guide.h1}</h1>
+    <p class="lede">{guide.lede}</p>
+    <aside class="toc"><strong>On this page</strong>
+      <ol>
+        {guide.sections.map((section, index) => <li><a href={`#s${index}`}>{section.h}</a></li>)}
+        <li><a href="#listed">{guide.tableTitle}</a></li>
+      </ol>
+    </aside>
+    {guide.sections.map((section, index) => (
+      <section id={`s${index}`}>
+        <h2>{section.h}</h2>
+        {section.p?.map((paragraph) => <p>{paragraph}</p>)}
+        {section.ul && <ul>{section.ul.map((item) => <li>{item}</li>)}</ul>}
+        {section.ol && <ol>{section.ol.map((item) => <li>{item}</li>)}</ol>}
+      </section>
+    ))}
+    <section id="listed">
+      <h2>{guide.tableTitle}</h2>
+      {linkedChecks.length > 0 ? (
+        <ul class="guide-list">{linkedChecks.map((check) => <li><a href={`/tools/${check.slug}/`}><strong>{check.name}</strong><span>{check.summary}</span></a></li>)}</ul>
+      ) : (
+        <>
+          {anyAffiliate(list) && <p class="aff-note">{affiliateDisclosure}</p>}
+          <p class="small">Alphabetical. Checked {dates.map(longDate).join(", ")} against each vendor's own pages.</p>
+          <ServiceTable list={list} />
+        </>
+      )}
+    </section>
+    <h2>Related guides</h2>
+    <ul class="links">{related.map((item) => <li><a href={`/guides/${item.slug}/`}>{item.h1}</a></li>)}</ul>
+    <p class="small">This is general information, not professional advice. Check the provider’s own documentation before you change a live site.</p>
+  </article>
+</Base>
