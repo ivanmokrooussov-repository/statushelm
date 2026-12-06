@@ -1,0 +1,123 @@
+---
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+{slug === "dns-lookup" && (
+  <form class="tool-form">
+    <div class="form-row">
+      <label>Domain <input name="host" type="text" inputmode="url" autocomplete="off" placeholder="example.com" required /></label>
+      <label>Record
+        <select name="type">
+          <option value="common">Common records</option>
+          <option value="A">A (IPv4)</option>
+          <option value="AAAA">AAAA (IPv6)</option>
+          <option value="CNAME">CNAME</option>
+          <option value="NS">NS</option>
+          <option value="MX">MX</option>
+          <option value="TXT">TXT</option>
+          <option value="CAA">CAA</option>
+          <option value="SOA">SOA</option>
+        </select>
+      </label>
+      <label>Resolver
+        <select name="resolver">
+          <option value="cloudflare">Cloudflare</option>
+          <option value="google">Google</option>
+          <option value="both">Both</option>
+        </select>
+      </label>
+    </div>
+    <div><button class="btn" type="submit">Look up</button></div>
+  </form>
+)}
+{slug === "tls-certificate" && (
+  <form class="tool-form">
+    <label>Domain <input name="host" type="text" inputmode="url" autocomplete="off" placeholder="example.com" required /></label>
+    <div><button class="btn" type="submit">Check certificate</button></div>
+  </form>
+)}
+{slug === "http-check" && (
+  <form class="tool-form">
+    <label>Web address <input name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://example.com" required /></label>
+    <div><button class="btn" type="submit">Check</button></div>
+  </form>
+)}
+{slug === "security-headers" && (
+  <form class="tool-form">
+    <label>Response headers
+      <textarea name="headers" required placeholder={"strict-transport-security: max-age=31536000\nx-content-type-options: nosniff"}></textarea>
+    </label>
+    <div><button class="btn" type="submit">Explain headers</button></div>
+  </form>
+)}
+{slug === "robots-sitemap" && (
+  <>
+    <form class="tool-form" data-kind="robots">
+      <h2>robots.txt</h2>
+      <label>File text <textarea name="robots" placeholder={"User-agent: *\nDisallow: /private\nAllow: /private/ok\nSitemap: https://example.com/sitemap.xml"}></textarea></label>
+      <div class="form-row">
+        <label>Path to test <input name="path" type="text" placeholder="/private" autocomplete="off" /></label>
+        <label>Bot name <input name="agent" type="text" placeholder="*" value="*" autocomplete="off" /></label>
+      </div>
+      <label>Or try to fetch this site <input name="url" type="url" inputmode="url" placeholder="https://example.com" autocomplete="off" /></label>
+      <div class="cta-row">
+        <button class="btn" type="submit" name="check">Check pasted file</button>
+        <button class="btn ghost" type="submit" name="fetch">Try to fetch</button>
+      </div>
+    </form>
+    <form class="tool-form" data-kind="sitemap">
+      <h2>Sitemap</h2>
+      <label>Sitemap XML <textarea name="sitemap" required placeholder={"<urlset>\n  <url><loc>https://example.com/</loc></url>\n</urlset>"}></textarea></label>
+      <div><button class="btn" type="submit">Count addresses</button></div>
+    </form>
+  </>
+)}
+{slug === "domain-registration" && (
+  <form class="tool-form">
+    <label>Registered domain <input name="host" type="text" inputmode="url" autocomplete="off" placeholder="example.com" required /></label>
+    <div><button class="btn" type="submit">Look up registration</button></div>
+  </form>
+)}
+{slug === "sla-calculator" && (
+  <form class="tool-form">
+    <div class="form-row">
+      <label>I have
+        <select name="mode">
+          <option value="percent">a percentage</option>
+          <option value="minutes">minutes of downtime</option>
+        </select>
+      </label>
+      <label>Amount <input name="amount" type="number" min="0" max="1000000" step="any" value="99.9" required /></label>
+      <label>Period
+        <select name="period">
+          <option value="day">1 day</option>
+          <option value="week">7 days</option>
+          <option value="month30" selected>30-day month</option>
+          <option value="month31">31-day month</option>
+          <option value="year365">365-day year</option>
+          <option value="year366">366-day year</option>
+        </select>
+      </label>
+    </div>
+    <div><button class="btn" type="submit">Calculate</button></div>
+  </form>
+)}
+{slug === "postmortem" && (
+  <form class="tool-form">
+    <div class="form-row">
+      <label>Service name <input name="service" type="text" placeholder="Example shop" autocomplete="off" /></label>
+      <label>Date <input name="date" type="text" placeholder="6 December 2026" autocomplete="off" /></label>
+    </div>
+    <div class="form-row">
+      <label>Started <input name="start" type="text" placeholder="14:10 UTC" autocomplete="off" /></label>
+      <label>Ended <input name="end" type="text" placeholder="14:52 UTC" autocomplete="off" /></label>
+      <label>Owner <input name="owner" type="text" placeholder="The person who will follow up" autocomplete="off" /></label>
+    </div>
+    <label>Who was affected <textarea name="impact" placeholder="Customers could not sign in. The marketing site still loaded."></textarea></label>
+    <label>What people saw <textarea name="seen" placeholder="A 503 page, for about 40 minutes."></textarea></label>
+    <label>What we found <textarea name="found" placeholder="The app could not reach the database. The cause is still unknown, if that is true."></textarea></label>
+    <label>What we did <textarea name="did" placeholder="Restarted the app. Watched the error rate fall."></textarea></label>
+    <label>What we will change <textarea name="change" placeholder="Add an alert when the database connection fails."></textarea></label>
+    <div><button class="btn" type="submit">Write the note</button></div>
+  </form>
+)}

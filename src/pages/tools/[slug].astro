@@ -1,0 +1,102 @@
+---
+import Base from "../../layouts/Base.astro";
+import CheckForm from "../../components/CheckForm.astro";
+import { siteName, siteUrl } from "../../config";
+import { checks } from "../../lib/checks";
+import { downtimeMinutes, formatDuration, PERIODS } from "../../lib/sla";
+import { STATUS_CODES } from "../../lib/statuscodes";
+export function getStaticPaths() {
+  return checks.map((check) => ({ params: { slug: check.slug }, props: { check } }));
+}
+const { check } = Astro.props;
+const others = checks.filter((item) => item.slug !== check.slug);
+const month = PERIODS.find((period) => period.id === "month30")!;
+const canonical = new URL(`/tools/${check.slug}/`, siteUrl).href;
+const targets = [99, 99.5, 99.9, 99.95, 99.99, 99.999];
+---
+<Base
+  title={`${check.name} | ${siteName}`}
+  description={check.summary}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebApplication", name: check.name, description: check.summary, url: canonical, applicationCategory: "UtilitiesApplication", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, browserRequirements: "Requires JavaScript" },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+        { "@type": "ListItem", position: 2, name: "Tools", item: siteUrl + "/tools/" },
+        { "@type": "ListItem", position: 3, name: check.name, item: canonical },
+      ] },
+    ],
+  }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / <span>{check.name}</span></nav>
+  <h1>{check.name}</h1>
+  <p class="lede">{check.summary}</p>
+  <div id="tool-app" data-tool={check.slug}>
+    <p class={check.sends ? "note-net" : "note-local"}>{check.sends ?? "Nothing you type is sent. The work stays in this browser."}</p>
+    <CheckForm slug={check.slug} />
+    {check.slug === "sla-calculator" && (
+      <div class="table-scroll">
+        <table class="tools">
+          <caption>Downtime allowed in a 30-day month</caption>
+          <thead><tr><th>Availability</th><th>Downtime</th></tr></thead>
+          <tbody>
+            {targets.map((percent) => (
+              <tr><th scope="row">{percent}%</th><td>{formatDuration(downtimeMinutes(percent, month.minutes))}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    {check.slug === "status-codes" && (
+      <>
+        <form class="tool-form" onsubmit="return false">
+          <label>Search <input id="code-q" type="search" placeholder="503 or timeout" autocomplete="off" /></label>
+        </form>
+        <div class="table-scroll">
+          <table class="tools">
+            <thead><tr><th>Code</th><th>Name</th><th>In plain language</th></tr></thead>
+            <tbody>
+              {STATUS_CODES.map((row) => (
+                <tr data-code={`${row.code} ${row.name} ${row.plain}`.toLowerCase()}><th scope="row">{row.code}</th><td>{row.name}</td><td>{row.plain}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <script is:inline>
+          const input = document.getElementById("code-q");
+          const rows = [...document.querySelectorAll("[data-code]")];
+          input.addEventListener("input", () => {
+            const term = input.value.trim().toLowerCase();
+            let shown = 0;
+            for (const row of rows) {
+              const ok = !term || row.dataset.code.includes(term);
+              row.hidden = !ok;
+              if (ok) shown++;
+            }
+            let empty = document.getElementById("code-none");
+            if (!empty) {
+              empty = document.createElement("p");
+              empty.id = "code-none";
+              empty.className = "none";
+              empty.textContent = "No codes match that search.";
+              input.form.after(empty);
+            }
+            empty.hidden = shown > 0;
+          });
+        </script>
+      </>
+    )}
+    {check.slug !== "status-codes" && <div data-out aria-live="polite"></div>}
+    <noscript><p class="note-net">This check needs JavaScript. It still runs on your device. This site does not receive what you type.</p></noscript>
+  </div>
+  <h2>How to use it</h2>
+  <ol>{check.steps.map((step) => <li>{step}</li>)}</ol>
+  {check.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <h2>Other checks</h2>
+  <ul class="chips">{others.map((item) => <li><a href={`/tools/${item.slug}/`}>{item.name}</a></li>)}</ul>
+</Base>
+<script>
+  import { boot } from "../../scripts/boot";
+  boot();
+</script>

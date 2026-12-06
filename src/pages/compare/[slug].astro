@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import Visit from "../../components/Visit.astro";
+import { affiliateDisclosure, siteUrl } from "../../config";
+import { comparisons } from "../../lib/comparisons";
+import { FREE_LABEL, OSS_LABEL, longDate, sourceLabel } from "../../lib/format";
+import { anyAffiliate } from "../../lib/links";
+import { requireService } from "../../lib/services";
+export function getStaticPaths() {
+  return comparisons.map((pair) => ({ params: { slug: pair.slug }, props: { pair } }));
+}
+const { pair } = Astro.props;
+const left = requireService(pair.left);
+const right = requireService(pair.right);
+const both = [left, right];
+const rows: [string, string, string][] = [
+  ["Free plan", FREE_LABEL[left.free_tier], FREE_LABEL[right.free_tier]],
+  ["What the page said it covers", left.free_note, right.free_note],
+  ["How they charge", left.pricing_model, right.pricing_model],
+  ["Open source", OSS_LABEL[left.open_source], OSS_LABEL[right.open_source]],
+  ["Last checked", longDate(left.date_verified), longDate(right.date_verified)],
+];
+---
+<Base
+  title={`${left.name} vs ${right.name} | StatusHelm`}
+  description={pair.description}
+  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: `${left.name} vs ${right.name}`, description: pair.description, dateModified: [left.date_verified, right.date_verified].sort().at(-1), mainEntityOfPage: new URL(`/compare/${pair.slug}/`, siteUrl).href }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/compare/">Compare</a> / <span>{left.name} vs {right.name}</span></nav>
+  <h1>{left.name} vs {right.name}</h1>
+  <p class="lede">{pair.lede}</p>
+  <p>The table is only what those pages showed. It does not pick a winner, and it does not list paid prices.</p>
+  {anyAffiliate(both) && <p class="aff-note">{affiliateDisclosure}</p>}
+  <div class="table-scroll">
+    <table class="tools">
+      <thead><tr><th></th><th>{left.name}</th><th>{right.name}</th></tr></thead>
+      <tbody>
+        {rows.map(([label, a, b]) => <tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>)}
+        <tr><th scope="row">Official site</th><td><Visit service={left} /></td><td><Visit service={right} /></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Sources</h2>
+  <div class="pair">
+    {both.map((service) => (
+      <article>
+        <h3><a href={`/services/${service.id}/`}>{service.name}</a></h3>
+        <ul class="links">{service.source_urls.map((url) => <li><a href={url} rel="noopener nofollow" target="_blank">{sourceLabel(url)}</a></li>)}</ul>
+        <p><a href={`/alternatives/${service.id}/`}>Alternatives to {service.name}</a></p>
+      </article>
+    ))}
+  </div>
+</Base>

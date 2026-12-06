@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import { affiliateDisclosure, contactUrl, siteName, sites } from "../config";
+import { categories } from "../lib/categories";
+import { checks } from "../lib/checks";
+import { services } from "../lib/services";
+const dates = [...new Set(services.map((service) => service.date_verified))].sort();
+---
+<Base title={`About | ${siteName}`} description={`${siteName} is a free set of website checks and an independent directory of monitoring and hosting. It is not run by the companies it lists.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
+  <h1>About {siteName}</h1>
+  <p class="lede">{siteName} is a static site: {checks.length} checks that run in the browser, and a directory of {services.length} services in {categories.length} categories. There is no account and no database.</p>
+  <p>Some checks have to ask a public service, because a web page cannot see another site's DNS or certificate on its own. Those pages name the service and what is sent. They show the answer they got. They do not fill a gap with a made-up result.</p>
+  <p>Directory facts were copied from each vendor's own pages on {dates.join(", ")}. When a page did not say, the row says unknown. Tables are alphabetical. No vendor pays to be listed or to move up.</p>
+  <h2>Related sites</h2>
+  <ul class="links">
+    <li><a href={sites.utilityHelm} rel="noopener" target="_blank">UtilityHelm</a>, free browser tools for DNS, SEO, and everyday developer work.</li>
+    <li><a href={sites.recordHelm} rel="noopener" target="_blank">RecordHelm</a>, a directory of email and DNS tools.</li>
+    <li><a href={sites.indexHelm} rel="noopener" target="_blank">IndexHelm</a>, a directory of open-source AI and search tools.</li>
+    <li><a href={sites.privateAsync} rel="noopener" target="_blank">PrivateAsync</a>, for people who want more of their browsing off other people's servers.</li>
+    <li><a href={sites.aiModelReviewHub} rel="noopener" target="_blank">AI Model Review Hub</a>, longer notes on models.</li>
+    <li><a href={sites.x} rel="noopener" target="_blank">X</a>.</li>
+  </ul>
+  <h2>Corrections</h2>
+  <p>If a fact is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>. The row is updated only after that page is checked again.</p>
+  <p>{affiliateDisclosure} Current links are listed on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page. In this build, visit buttons go to the vendor's own site.</p>
+  <p>{siteName} is not affiliated with Cloudflare, Google, IANA, HackerTarget, networkcalc, or the companies in the directory. Their names appear because the checks use their public interfaces, or because the directory describes their products.</p>
+</Base>

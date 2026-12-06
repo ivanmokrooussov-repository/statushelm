@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import { collections } from "../../lib/collections";
+---
+<Base title="Best-for collections | StatusHelm" description="Collections of monitoring and hosting services chosen by a written rule, such as a free plan with no credit card. Not a ranking.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Collections</span></nav>
+  <h1>Best for a specific job</h1>
+  <p class="lede">Each collection follows a rule you can read. The services inside are alphabetical. Nothing here is a score or a paid placement.</p>
+  <ul class="guide-list">
+    {collections.map((collection) => (
+      <li><a href={`/collections/${collection.slug}/`}><strong>{collection.name}</strong><span>{collection.rule}</span></a></li>
+    ))}
+  </ul>
+</Base>

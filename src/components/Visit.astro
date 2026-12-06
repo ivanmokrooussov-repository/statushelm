@@ -1,0 +1,8 @@
+---
+import { relFor, visitLink } from "../lib/links";
+import type { Service } from "../lib/types";
+interface Props { service: Service; label?: string }
+const { service, label } = Astro.props;
+const link = visitLink(service);
+---
+<span class="visit"><a href={link.href} rel={relFor(link.affiliate)} target="_blank">{label ?? (link.affiliate ? "Visit site" : "Official site")} ↗</a>{link.affiliate && <span class="aff">affiliate</span>}</span>

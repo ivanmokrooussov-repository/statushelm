@@ -1,0 +1,27 @@
+---
+import { affiliateDisclosure, siteName, sites } from "../config";
+const links: [string, string][] = [
+  ["/affiliate-disclosure/", "Affiliate disclosure"],
+  ["/privacy/", "Privacy"],
+  ["/about/", "About"],
+  ["/methodology/", "Methodology"],
+  ["/sitemap-index.xml", "Sitemap"],
+  [sites.utilityHelm, "UtilityHelm"],
+  [sites.recordHelm, "RecordHelm"],
+  [sites.indexHelm, "IndexHelm"],
+  [sites.privateAsync, "PrivateAsync"],
+  [sites.aiModelReviewHub, "AI Model Review Hub"],
+  [sites.x, "X"],
+];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Disclosure.</strong> {affiliateDisclosure} <a href="/affiliate-disclosure/">Full disclosure</a>.</p>
+    <ul class="footer-nav">
+      {links.map(([href, label]) => (
+        <li><a href={href} rel={href.startsWith("http") ? "noopener" : undefined} target={href.startsWith("http") ? "_blank" : undefined}>{label}</a></li>
+      ))}
+    </ul>
+    <p class="fine">{siteName} · Checks run in your browser. No account, no analytics script, no cookies set by this site.</p>
+  </div>
+</footer>

@@ -1,0 +1,22 @@
+---
+import Visit from "./Visit.astro";
+import { FREE_LABEL } from "../lib/format";
+import type { Service } from "../lib/types";
+interface Props { list: Service[] }
+const { list } = Astro.props;
+---
+<div class="table-scroll">
+  <table class="tools">
+    <thead><tr><th>Service</th><th>Free plan</th><th>What the page said it covers</th><th></th></tr></thead>
+    <tbody>
+      {list.map((service) => (
+        <tr>
+          <td><a href={`/services/${service.id}/`}>{service.name}</a><span class="small" style="display:block">{service.category}</span></td>
+          <td><span class={`pill free-${service.free_tier}`}>{FREE_LABEL[service.free_tier]}</span></td>
+          <td>{service.free_note}</td>
+          <td><Visit service={service} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

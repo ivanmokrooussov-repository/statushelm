@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { affiliateDisclosure, siteName } from "../config";
+---
+<Base title={`Privacy | ${siteName}`} description={`${siteName} sets no cookies and runs checks in the browser. A few checks send a domain or URL to a public API.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Privacy</span></nav>
+  <h1>Privacy</h1>
+  <p class="lede">{siteName} sets no cookies and loads no analytics, advertising, or tracking scripts. There are no accounts. Text you type into a local check is not uploaded.</p>
+  <h2>What stays on this page</h2>
+  <p>The security-header explainer, the robots.txt and sitemap reader (unless you press Try to fetch), the uptime calculator, the incident-note generator, the status-code guide, and the directory filter all run in your browser. Closing the tab drops what you typed.</p>
+  <h2>Checks that contact a public service</h2>
+  <p>These requests are made by your browser, with credentials omitted and no referrer. {siteName} does not run a server that sees them.</p>
+  <ul>
+    <li><strong>DNS lookup.</strong> The domain and the record type go to <code>cloudflare-dns.com</code> or <code>dns.google</code>, using DNS-over-HTTPS.</li>
+    <li><strong>Certificate check.</strong> The domain goes to <code>networkcalc.com</code>, which returns the certificate it received on port 443. This is not a certificate-transparency search.</li>
+    <li><strong>HTTP status and headers.</strong> The address goes to <code>api.hackertarget.com</code>, which requests it and returns the status line and headers. Your browser also requests the address directly, so that site can see your IP address. If the site does not allow another page to read the response, the status code from your browser stays hidden.</li>
+    <li><strong>Robots.txt fetch.</strong> Only if you press Try to fetch. Your browser requests <code>/robots.txt</code> on that site directly. There is no proxy. Most sites block that read, and the page says so.</li>
+    <li><strong>Domain registration.</strong> The domain goes to <code>data.iana.org</code> (the public RDAP list) and then to the registry server IANA lists for that ending.</li>
+  </ul>
+  <h2>The host</h2>
+  <p>The site is planned to be hosted on Cloudflare Pages. The host processes connection data such as IP address and the page requested, under the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare privacy policy</a>. Publishing has not been turned on from this repository.</p>
+  <h2>Links</h2>
+  <p>{affiliateDisclosure} The list is on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page. In this build, no affiliate link is active. Links to other sites are governed by those sites.</p>
+</Base>

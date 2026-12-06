@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { checks } from "../../lib/checks";
+---
+<Base title={`Website checks | ${siteName}`} description="Free browser checks for DNS, certificates, HTTP status, security headers, robots.txt, domain registration, uptime math, and incident notes.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Tools</span></nav>
+  <h1>Website checks</h1>
+  <p class="lede">These run in your browser. A few have to ask a public service, and those pages say what is sent. If a service does not answer, the page says so. It does not fill the gap.</p>
+  <ul class="cat-grid">
+    {checks.map((check) => (
+      <li><a href={`/tools/${check.slug}/`}><strong>{check.name}</strong><span>{check.summary}</span><em>{check.sends ? "Uses a public lookup" : "Stays in this browser"} →</em></a></li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import { affiliateLinks, siteName } from "../config";
+import { serviceById } from "../lib/services";
+const active = Object.entries(affiliateLinks).flatMap(([id, href]) => {
+  const url = href?.trim();
+  if (!url) return [];
+  return [{ id, url, name: serviceById.get(id)?.name ?? id }];
+});
+---
+<Base title={`Affiliate disclosure | ${siteName}`} description={`When a ${siteName} link is labelled affiliate, we may earn a commission. Directory order stays alphabetical and the facts do not change.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Affiliate disclosure</span></nav>
+  <h1>Affiliate disclosure</h1>
+  <p class="lede">Some links may be affiliate links. If you use one and buy something, we may earn a commission at no extra cost to you. Those links are labelled <span class="aff">affiliate</span> and use <code>rel="sponsored"</code>.</p>
+  <p>You should not pay more because of the link, unless the seller's own offer says otherwise. {siteName} does not set the seller's price. A commission does not change a check result, a fact in the directory, or the alphabetical order.</p>
+  <p>Every earning URL lives in <code>src/config.ts</code> under <code>affiliateLinks</code>. A service with no entry keeps the vendor's own address, with no tracking parameters added by this site. The data file does not contain a tracking URL.</p>
+  {active.length === 0 ? (
+    <p><strong>In this build, no affiliate link is active.</strong> Every visit button goes to the vendor's official site.</p>
+  ) : (
+    <>
+      <p>This build has these affiliate links:</p>
+      <ul>
+        {active.map((item) => (
+          <li><a href={item.url} rel="sponsored noopener" target="_blank">{item.name}</a></li>
+        ))}
+      </ul>
+    </>
+  )}
+  <p>A short version of this note is in the footer of every page. A service page repeats it above the visit link when that link is an affiliate link.</p>
+  <p>This note is meant to be easy to see, in the spirit of Canada's Competition Act rules on misleading representations and the US FTC endorsement guides. It is not legal advice.</p>
+</Base>

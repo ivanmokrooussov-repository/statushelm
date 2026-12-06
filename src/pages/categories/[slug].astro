@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import ServiceTable from "../../components/ServiceTable.astro";
+import { categories } from "../../lib/categories";
+import { anyAffiliate } from "../../lib/links";
+import { servicesInCategory } from "../../lib/services";
+import { affiliateDisclosure } from "../../config";
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+const { category } = Astro.props;
+const list = servicesInCategory(category.name);
+---
+<Base wide title={`${category.name} | StatusHelm`} description={category.summary}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/categories/">Categories</a> / <span>{category.name}</span></nav>
+  <h1>{category.name}</h1>
+  <p class="lede">{category.summary} {list.length} services, alphabetical.</p>
+  {anyAffiliate(list) && <p class="aff-note">{affiliateDisclosure}</p>}
+  <ServiceTable list={list} />
+  <p><a href="/directory/">Filter the full directory</a></p>
+</Base>
