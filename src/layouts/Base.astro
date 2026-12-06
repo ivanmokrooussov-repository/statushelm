@@ -6,8 +6,8 @@ import { siteName, siteUrl } from "../config";
 interface Props { title: string; description: string; jsonLd?: Record<string, unknown> | Record<string, unknown>[]; wide?: boolean }
 const { title, description, jsonLd, wide } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
-const image = new URL("/og.png", Astro.site ?? siteUrl).href;
-const imageAlt = "StatusHelm. A green pulse on a black background, beside the word StatusHelm.";
+const image = new URL("/og-bluestar-v1.png", Astro.site ?? siteUrl).href;
+const imageAlt = "StatusHelm. A blue supergiant star on a black background, beside the word StatusHelm.";
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
