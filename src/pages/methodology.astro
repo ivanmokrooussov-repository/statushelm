@@ -2,25 +2,29 @@
 import Base from "../layouts/Base.astro";
 import { FREE_LABEL } from "../lib/format";
 ---
-<Base title="Methodology | StatusHelm" description="How StatusHelm copies free-plan facts, what unknown means, and why there are no ratings or paid prices.">
+<Base title="Methodology | StatusHelm" description="How StatusHelm copies free-plan facts, locations, and a starting price, what unknown means, and why there are no ratings.">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Methodology</span></nav>
   <h1>Methodology</h1>
-  <p class="lede">The directory is a dated copy of what each vendor's own page said. It is not a lab test, a review score, or a price list.</p>
+  <p class="lede">The directory is a dated copy of what each vendor's own page said. It is not a lab test or a review score.</p>
   <h2>What gets written down</h2>
   <ul>
     <li>Whether a free plan, a trial, or neither was shown.</li>
     <li>What that page said the free plan or trial covers, in counts and plain words.</li>
-    <li>The shape of the paid offer, without the paid price.</li>
+    <li>The shape of the paid offer.</li>
+    <li>For a host, the locations that vendor's own page listed, and no others.</li>
+    <li>A starting price, only when the official pricing page showed one on the check date, with what it buys. If the page did not show a clear price, the row leaves it out.</li>
     <li>Whether the page or the license said the software is open source.</li>
     <li>The official address, with no tracking parameters.</li>
     <li>The date the page was read, and the address that was read.</li>
   </ul>
   <h2>What does not get written down</h2>
   <ul>
-    <li>Star ratings, “editor’s choice”, or a winner on a comparison page.</li>
-    <li>A paid price. Prices change, and a wrong price is worse than no price. The free allowance is described in words.</li>
+    <li>Star ratings, speed scores, “editor’s choice”, or a winner on a comparison page.</li>
+    <li>A price that was not on the pricing page, including a renewal price the page did not print.</li>
     <li>A guess. If the page did not say, or the site refused the read, the row says {FREE_LABEL.unknown}.</li>
   </ul>
+  <h2>The hosting chooser</h2>
+  <p>The chooser applies the answers to those rows. It prefers a free plan when you ask for one, and it drops a host that did not list your region. It does not sort by price. It does not send or save the answers.</p>
   <h2>Order</h2>
   <p>Services are alphabetical by name. A collection uses a written rule, then alphabetical order inside it. An affiliate link, when one exists, does not move a row.</p>
   <h2>Checks</h2>

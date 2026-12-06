@@ -7,7 +7,8 @@ import { collections } from "../lib/collections";
 import { guides } from "../lib/guides";
 import { services, servicesInCategory } from "../lib/services";
 const free = services.filter((service) => service.free_tier === "yes").length;
-const featuredGuides = ["set-up-free-uptime-monitoring", "make-a-status-page", "when-a-site-is-down", "vps-vs-managed-hosting"].map((slug) => guides.find((guide) => guide.slug === slug)!);
+const featuredGuides = ["set-up-free-uptime-monitoring", "vps-vs-managed-hosting", "choose-hosting-for-a-small-business", "move-a-site"].map((slug) => guides.find((guide) => guide.slug === slug)!);
+const hostingCollections = ["static-site", "cheap-vps-europe", "cheap-vps-north-america", "wordpress-hosting", "paas-for-beginners", "free-hosting-allowance"].map((slug) => collections.find((item) => item.slug === slug)!);
 ---
 <Base
   title={`${siteName}: free website checks and a monitoring directory`}
@@ -21,7 +22,7 @@ const featuredGuides = ["set-up-free-uptime-monitoring", "make-a-status-page", "
       <p class="lede">{tagline}. {checks.length} checks, no account. {services.length} monitoring and hosting services, listed from their own pages, in alphabetical order.</p>
       <div class="cta-row">
         <a class="btn" href="/tools/http-check/">Check a website</a>
-        <a class="btn ghost" href="/directory/">Browse the directory</a>
+        <a class="btn ghost" href="/hosting/chooser/">Which hosting fits me?</a>
       </div>
     </div>
     <div class="term" aria-hidden="true">
@@ -47,6 +48,19 @@ const featuredGuides = ["set-up-free-uptime-monitoring", "make-a-status-page", "
     </ul>
   </section>
   <section class="block">
+    <h2>Find hosting</h2>
+    <p class="lede">A short chooser, then the hosts, comparisons, and guides. It does not ask for an email and it does not store your answers.</p>
+    <div class="cta-row">
+      <a class="btn" href="/hosting/">Open the hosting hub</a>
+      <a class="btn ghost" href="/hosting/chooser/">Answer five questions</a>
+    </div>
+    <ul class="guide-list">
+      {hostingCollections.map((collection) => (
+        <li><a href={`/collections/${collection.slug}/`}><strong>{collection.name}</strong><span>{collection.rule}</span></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="block">
     <h2>Browse by job</h2>
     <ul class="cat-grid">
       {categories.map((category) => (
@@ -58,7 +72,7 @@ const featuredGuides = ["set-up-free-uptime-monitoring", "make-a-status-page", "
     <h2>Best for a specific job</h2>
     <p class="small">“Best for” means the vendor’s own page matches the rule on that collection. It is not a score.</p>
     <ul class="guide-list">
-      {collections.map((collection) => (
+      {collections.filter((collection) => !hostingCollections.includes(collection)).map((collection) => (
         <li><a href={`/collections/${collection.slug}/`}><strong>{collection.name}</strong><span>{collection.rule}</span></a></li>
       ))}
     </ul>

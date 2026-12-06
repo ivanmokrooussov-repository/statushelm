@@ -42,12 +42,20 @@ const pageUrl = new URL(`/services/${service.id}/`, siteUrl).href;
       <tr><th scope="row">Free plan</th><td><span class={`pill free-${service.free_tier}`}>{FREE_LABEL[service.free_tier]}</span></td></tr>
       <tr><th scope="row">What it covers</th><td>{service.free_note}</td></tr>
       <tr><th scope="row">How they charge</th><td>{service.pricing_model}</td></tr>
+      {service.regions && <tr><th scope="row">Locations</th><td>{service.regions}</td></tr>}
+      {service.starting_price && (
+        <tr>
+          <th scope="row">Starting price</th>
+          <td><strong>{service.starting_price.summary}.</strong> {service.starting_price.detail} Checked {longDate(service.date_verified)}.</td>
+        </tr>
+      )}
+      {service.fits && !service.starting_price && <tr><th scope="row">Starting price</th><td>Not shown. The pricing page we read did not list a clear starting price.</td></tr>}
       <tr><th scope="row">Open source</th><td>{OSS_LABEL[service.open_source]}</td></tr>
       {service.repo_url && <tr><th scope="row">Code</th><td><a href={service.repo_url} rel="noopener" target="_blank">{sourceLabel(service.repo_url)}</a></td></tr>}
       <tr><th scope="row">Last checked</th><td>{longDate(service.date_verified)}</td></tr>
     </tbody>
   </table>
-  <p class="small">Paid prices are not copied. Confirm the current plan on the vendor’s site before you buy. <a href="/methodology/">How we check</a>.</p>
+  <p class="small">A starting price is shown only when the official pricing page listed one on the check date. Confirm the current plan on the vendor’s site before you buy. <a href="/methodology/">How we check</a>.</p>
   <h2>Pages checked</h2>
   <ul class="links">{service.source_urls.map((url) => <li><a href={url} rel="noopener nofollow" target="_blank">{sourceLabel(url)}</a></li>)}</ul>
   <p><a href={`/alternatives/${service.id}/`}>Alternatives to {service.name}</a></p>

@@ -158,6 +158,18 @@ pre.record { background: var(--navy); color: #dbe7f3; padding: .9rem 1rem; borde
 .result-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .2rem 1rem .8rem; margin: .8rem 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .pair article { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .2rem 1rem 1rem; }
+.quiz { display: grid; gap: 1rem; margin: 1.2rem 0; }
+.quiz fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 0; padding: .4rem 1rem 1rem; }
+.quiz legend { font-family: var(--head); font-weight: 700; color: var(--navy); padding: 0 .35rem; }
+.choice { display: flex; gap: .7rem; align-items: flex-start; padding: .4rem 0; cursor: pointer; }
+.choice input { width: 1.15rem; height: 1.15rem; margin-top: .35rem; accent-color: var(--teal); flex: none; }
+.kind-list { list-style: none; padding: 0; display: grid; gap: .8rem; }
+.kind-list li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius); padding: .9rem 1rem; }
+.kind-list strong { display: block; font-family: var(--head); color: var(--navy); }
+.kind-list span { color: var(--muted); }
+.result-list { list-style: none; padding: 0; display: grid; gap: .8rem; }
+.result-list .card ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+#chooser-result h2 { scroll-margin-top: 5rem; }
 
 @media (max-width: 860px) {
   .hero, .pair { grid-template-columns: 1fr; }

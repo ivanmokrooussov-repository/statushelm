@@ -37,7 +37,27 @@ export const categories: Category[] = [
     summary: "A control panel and a website on a server shared with other customers.",
     icon: "SH",
   },
+  {
+    slug: "managed-wordpress",
+    name: "Managed WordPress",
+    summary: "WordPress hosting where the company runs the server and the updates.",
+    icon: "WP",
+  },
+  {
+    slug: "managed-databases",
+    name: "Managed databases",
+    summary: "A database the company runs for you, separate from the website files.",
+    icon: "DB",
+  },
 ];
+
+export const hostingCategoryNames = new Set([
+  "Cloud servers",
+  "App and static hosting",
+  "Shared hosting",
+  "Managed WordPress",
+  "Managed databases",
+]);
 
 export const categoryByName = (name: string) => categories.find((category) => category.name === name);
 export const categoryBySlug = (slug: string) => categories.find((category) => category.slug === slug);
