@@ -1,19 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
-import { siteName, siteUrl, tagline } from "../config";
+import Brand from "../components/Brand.astro";
+import { tagline } from "../config";
+import { brandDescription, homeTitle, organizationJsonLd, websiteJsonLd } from "../lib/brand";
 import { categories } from "../lib/categories";
 import { checks } from "../lib/checks";
 import { collections } from "../lib/collections";
 import { guides } from "../lib/guides";
+import { roundups } from "../lib/roundups";
 import { services, servicesInCategory } from "../lib/services";
 const free = services.filter((service) => service.free_tier === "yes").length;
 const featuredGuides = ["set-up-free-uptime-monitoring", "vps-vs-managed-hosting", "choose-hosting-for-a-small-business", "move-a-site"].map((slug) => guides.find((guide) => guide.slug === slug)!);
 const hostingCollections = ["static-site", "cheap-vps-europe", "cheap-vps-north-america", "wordpress-hosting", "paas-for-beginners", "free-hosting-allowance"].map((slug) => collections.find((item) => item.slug === slug)!);
 ---
 <Base
-  title={`${siteName}: free website checks and a monitoring directory`}
-  description={`${tagline}. DNS, certificate, and HTTP checks run in your browser. The directory copies free-plan facts from each vendor's own page.`}
-  jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: siteName, url: siteUrl, description: tagline }}
+  title={homeTitle}
+  description={brandDescription}
+  jsonLd={[organizationJsonLd(), websiteJsonLd()]}
 >
   <section class="hero">
     <div>
@@ -33,6 +36,7 @@ const hostingCollections = ["static-site", "cheap-vps-europe", "cheap-vps-north-
 <span class="dim">●</span>  code hidden if the site blocks it</pre>
     </div>
   </section>
+  <Brand />
   <ul class="stats">
     <li><b>{checks.length}</b> browser checks</li>
     <li><b>{services.length}</b> services listed</li>
@@ -74,6 +78,15 @@ const hostingCollections = ["static-site", "cheap-vps-europe", "cheap-vps-north-
     <ul class="guide-list">
       {collections.filter((collection) => !hostingCollections.includes(collection)).map((collection) => (
         <li><a href={`/collections/${collection.slug}/`}><strong>{collection.name}</strong><span>{collection.rule}</span></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Roundups</h2>
+    <p class="lede">A short verdict, then a comparison table marked Checked December 2026. The cells are the vendor notes already in the directory.</p>
+    <ul class="guide-list">
+      {roundups.map((roundup) => (
+        <li><a href={`/roundups/${roundup.slug}/`}><strong>{roundup.h1}</strong><span>{roundup.description}</span></a></li>
       ))}
     </ul>
   </section>

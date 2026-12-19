@@ -1,0 +1,96 @@
+---
+import Base from "../../layouts/Base.astro";
+import Visit from "../../components/Visit.astro";
+import { affiliateDisclosure, siteName, siteUrl } from "../../config";
+import { domainLabel } from "../../lib/brand";
+import { FREE_LABEL, OSS_LABEL, checkedDecember2026, longDate, sourceLabel } from "../../lib/format";
+import { anyAffiliate } from "../../lib/links";
+import { presentRoundup, roundups } from "../../lib/roundups";
+export function getStaticPaths() {
+  return roundups.map((roundup) => ({ params: { slug: roundup.slug }, props: { roundup } }));
+}
+const { roundup } = Astro.props;
+const presented = presentRoundup(roundup);
+const canonical = new URL(`/roundups/${roundup.slug}/`, siteUrl).href;
+const modified = [...new Set(presented.list.map((service) => service.date_verified))].sort().at(-1);
+---
+<Base
+  wide
+  title={`${roundup.h1} | ${siteName} (${domainLabel})`}
+  description={presented.verdictText}
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: roundup.h1,
+      description: presented.verdictText,
+      dateModified: modified,
+      mainEntityOfPage: canonical,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: presented.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
+      })),
+    },
+  ]}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/roundups/">Roundups</a> / <span>{roundup.h1}</span></nav>
+  <article>
+    <h1>{roundup.h1}</h1>
+    <p class="lede"><strong>Verdict.</strong> {roundup.verdict}</p>
+    {roundup.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    {anyAffiliate(presented.list) && <p class="aff-note">{affiliateDisclosure}</p>}
+    <p>{presented.checkedNote}</p>
+    <div class="table-scroll">
+      <table class="tools">
+        <caption>{checkedDecember2026}</caption>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Free plan</th>
+            <th>What the page said</th>
+            <th>Open source</th>
+            <th>Last checked</th>
+            <th>Visit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {presented.list.map((service) => (
+            <tr>
+              <th scope="row"><a href={`/services/${service.id}/`}>{service.name}</a></th>
+              <td>{FREE_LABEL[service.free_tier]}</td>
+              <td>{service.free_note}</td>
+              <td>{OSS_LABEL[service.open_source]}</td>
+              <td>{longDate(service.date_verified)}</td>
+              <td><Visit service={service} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h2>Sources</h2>
+    <ul class="links">
+      {presented.list.map((service) => (
+        <li>
+          <a href={`/services/${service.id}/`}>{service.name}</a>
+          {service.source_urls.map((url) => <> · <a href={url} rel="noopener nofollow" target="_blank">{sourceLabel(url)}</a></>)}
+        </li>
+      ))}
+    </ul>
+    <h2>Questions</h2>
+    {presented.faqs.map((faq) => (
+      <section>
+        <h3>{faq.q}</h3>
+        <p>{faq.a}</p>
+      </section>
+    ))}
+    <h2>Related</h2>
+    <ul class="links">
+      {roundup.related.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </article>
+</Base>

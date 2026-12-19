@@ -139,6 +139,7 @@ button.btn:disabled { opacity: .7; cursor: progress; }
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 table.tools { border: 0; }
 table.tools thead th { background: #eef3f8; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+table.tools caption { caption-side: top; text-align: left; font-weight: 700; padding: .85rem .9rem .35rem; color: var(--navy); }
 .tool-head { display: flex; gap: 1rem; align-items: flex-start; }
 .links { padding-left: 1.2rem; }
 .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }

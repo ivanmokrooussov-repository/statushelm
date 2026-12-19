@@ -37,6 +37,10 @@ export const guides: Guide[] = [
     h1: "How to set up free uptime monitoring",
     description: "A plain-language setup for a free uptime check: what it does, what to type, and what it cannot see.",
     lede: "An uptime monitor asks your website, on a timer, whether it still answers. If the check fails, it emails you. Several vendors show a free plan. You can start with one URL.",
+    links: [
+      { href: "/roundups/best-free-uptime-monitoring/", label: "Best free uptime monitoring" },
+      { href: "/roundups/uptime-monitoring-alternatives/", label: "Uptime monitoring alternatives" },
+    ],
     sections: [
       {
         h: "What you are actually buying, even on a free plan",
@@ -82,6 +86,9 @@ export const guides: Guide[] = [
     h1: "How to make a status page",
     description: "How to publish a simple status page, what to list on it, and how to write an update people can trust.",
     lede: "A status page is a single public page that says what is working. When something breaks, you update it so people do not have to guess, and so you are not answering the same email fifty times.",
+    links: [
+      { href: "/roundups/best-free-status-page-tools/", label: "Best free status page tools" },
+    ],
     sections: [
       {
         h: "Decide who it is for",

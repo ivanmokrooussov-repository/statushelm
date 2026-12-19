@@ -15,6 +15,9 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
+/** Label used on comparison tables that were read in December 2026. */
+export const checkedDecember2026 = "Checked December 2026";
+
 export function longDate(iso: string): string {
   const [year, month, day] = iso.split("-").map(Number);
   return `${day} ${MONTHS[month - 1]} ${year}`;

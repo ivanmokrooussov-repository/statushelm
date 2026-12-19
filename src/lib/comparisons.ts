@@ -7,6 +7,11 @@ export interface Comparison {
   right: string;
   lede: string;
   description: string;
+  /**
+   * A short reading of the two rows, shown above the table.
+   * Older pages leave this out and do not state a verdict.
+   */
+  verdict?: string;
 }
 
 export const comparisons: Comparison[] = [
@@ -297,6 +302,30 @@ export const comparisons: Comparison[] = [
     description: "Namecheap and DreamHost shared hosting compared on the trial and the first-year price their pages showed.",
     lede: "Namecheap offers 30 days at no charge, one subscription per account, marked limited time, and the page we read did not name a data center. DreamHost shows a first-year price and a renewal price, and says the plan includes SSL. It mentions multiple data centers without naming the cities.",
   },
+  {
+    slug: "better-stack-vs-statuscake",
+    left: "better-stack",
+    right: "statuscake",
+    description: "Better Stack and StatusCake compared on the free plans their pricing pages showed.",
+    lede: "Both pricing pages show a free plan that includes 10 monitors. The other items each page lists are not the same, and the table repeats only that text.",
+    verdict: "Better Stack's free plan is for personal projects and lists 10 monitors and heartbeats plus one status page. StatusCake's free plan lists 10 uptime monitors at a 5-minute interval, plus one page-speed monitor, one domain monitor, and one SSL monitor. Read the column that matches the check you need. Neither column is a ranking.",
+  },
+  {
+    slug: "uptimerobot-vs-oh-dear",
+    left: "uptimerobot",
+    right: "oh-dear",
+    description: "UptimeRobot and Oh Dear compared on a free plan versus a time-limited trial.",
+    lede: "UptimeRobot's pricing page shows a free plan and says no credit card is required. Oh Dear's homepage shows a 10-day trial and did not show a permanent free plan.",
+    verdict: "UptimeRobot's pricing page shows a free plan you can keep: 50 monitors, a 5-minute interval, and one basic status page, with no credit card required. Oh Dear's homepage shows a 10-day trial of all features and did not show a permanent free plan. Read UptimeRobot when you want a free plan that stays, and Oh Dear when you are comparing a short trial. Neither column is a ranking.",
+  },
+  {
+    slug: "uptime-kuma-vs-uptimerobot",
+    left: "uptime-kuma",
+    right: "uptimerobot",
+    description: "Uptime Kuma and UptimeRobot compared on self-hosting versus a hosted free plan.",
+    lede: "Uptime Kuma is software you run yourself. UptimeRobot is a hosted monitor whose pricing page shows a free plan. The table is those two rows, not a load test.",
+    verdict: "Uptime Kuma is software you run yourself. Its README describes a self-hosted monitor, and no hosted plan was shown. UptimeRobot is a hosted service whose free plan lists 50 monitors and one basic status page. Choose Uptime Kuma when you will run the monitor, and UptimeRobot when you want the checks done on someone else's servers. Neither column is a ranking.",
+  },
 ];
 
 export function comparisonTopic(pair: Comparison): "hosting" | "monitoring" {
@@ -305,11 +334,14 @@ export function comparisonTopic(pair: Comparison): "hosting" | "monitoring" {
   return hostingCategoryNames.has(left.category) || hostingCategoryNames.has(right.category) ? "hosting" : "monitoring";
 }
 
+const comparisonSlugs = new Set<string>();
 for (const pair of comparisons) {
   if (pair.left === pair.right) throw new Error(`Comparison ${pair.slug} compares a service with itself`);
   requireService(pair.left);
   requireService(pair.right);
   const expected = `${pair.left}-vs-${pair.right}`;
   if (pair.slug !== expected) throw new Error(`Comparison slug ${pair.slug} should be ${expected}`);
-  if (pair.lede.includes("$") || pair.description.includes("$")) throw new Error(`Comparison ${pair.slug} contains a dollar sign`);
+  if (comparisonSlugs.has(pair.slug)) throw new Error(`Duplicate comparison slug ${pair.slug}`);
+  comparisonSlugs.add(pair.slug);
+  if (`${pair.lede} ${pair.description} ${pair.verdict ?? ""}`.includes("$")) throw new Error(`Comparison ${pair.slug} contains a dollar sign`);
 }

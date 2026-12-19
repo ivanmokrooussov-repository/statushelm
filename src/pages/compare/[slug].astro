@@ -1,9 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Visit from "../../components/Visit.astro";
-import { affiliateDisclosure, siteUrl } from "../../config";
+import { affiliateDisclosure, siteName, siteUrl } from "../../config";
+import { domainLabel } from "../../lib/brand";
 import { comparisons } from "../../lib/comparisons";
-import { FREE_LABEL, OSS_LABEL, longDate, sourceLabel } from "../../lib/format";
+import { FREE_LABEL, OSS_LABEL, checkedDecember2026, longDate, sourceLabel } from "../../lib/format";
 import { anyAffiliate } from "../../lib/links";
 import { requireService } from "../../lib/services";
 export function getStaticPaths() {
@@ -25,17 +26,20 @@ const rows: [string, string, string][] = [
 ];
 ---
 <Base
-  title={`${left.name} vs ${right.name} | StatusHelm`}
-  description={pair.description}
-  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: `${left.name} vs ${right.name}`, description: pair.description, dateModified: [left.date_verified, right.date_verified].sort().at(-1), mainEntityOfPage: new URL(`/compare/${pair.slug}/`, siteUrl).href }}
+  title={pair.verdict ? `${left.name} vs ${right.name} | ${siteName} (${domainLabel})` : `${left.name} vs ${right.name} | ${siteName}`}
+  description={pair.verdict ? `Verdict. ${pair.verdict}` : pair.description}
+  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: `${left.name} vs ${right.name}`, description: pair.verdict ? `Verdict. ${pair.verdict}` : pair.description, dateModified: [left.date_verified, right.date_verified].sort().at(-1), mainEntityOfPage: new URL(`/compare/${pair.slug}/`, siteUrl).href }}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/compare/">Compare</a> / <span>{left.name} vs {right.name}</span></nav>
   <h1>{left.name} vs {right.name}</h1>
-  <p class="lede">{pair.lede}</p>
+  {pair.verdict && <p class="lede"><strong>Verdict.</strong> {pair.verdict}</p>}
+  <p class={pair.verdict ? undefined : "lede"}>{pair.lede}</p>
   <p>The table is only what those pages showed. It does not pick a winner. A starting price appears only when that provider's pricing page listed one.</p>
+  {pair.verdict && <p>{checkedDecember2026}. Each Last checked cell is the day that vendor's page was read.</p>}
   {anyAffiliate(both) && <p class="aff-note">{affiliateDisclosure}</p>}
   <div class="table-scroll">
     <table class="tools">
+      {pair.verdict && <caption>{checkedDecember2026}</caption>}
       <thead><tr><th></th><th>{left.name}</th><th>{right.name}</th></tr></thead>
       <tbody>
         {rows.map(([label, a, b]) => <tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>)}
