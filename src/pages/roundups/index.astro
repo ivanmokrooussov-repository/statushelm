@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import { domainLabel } from "../../lib/brand";
+import { roundups } from "../../lib/roundups";
+import { siteName } from "../../config";
+---
+<Base title={`Roundups | ${siteName} (${domainLabel})`} description="Best-free, alternatives, and reading pages for status pages and uptime monitoring. Each one opens with a verdict and a table dated December 2026.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Roundups</span></nav>
+  <h1>Roundups</h1>
+  <p class="lede">Each page answers one question in a short verdict, then a comparison table marked Checked December 2026. The cells are the notes already copied from each vendor's own page. Nothing here is a score.</p>
+  <ul class="guide-list">
+    {roundups.map((roundup) => (
+      <li><a href={`/roundups/${roundup.slug}/`}><strong>{roundup.h1}</strong><span>{roundup.description}</span></a></li>
+    ))}
+  </ul>
+</Base>

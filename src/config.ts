@@ -15,6 +15,8 @@ export const contactUrl = "https://mokrooussov.gumroad.com";
 
 /** Sibling sites. These are not affiliate links. */
 export const sites = {
+  helmHub: "https://helmhub.pages.dev",
+  dataHelm: "https://datahelm.pages.dev",
   utilityHelm: "https://utilityhelm.pages.dev",
   recordHelm: "https://recordhelm.pages.dev",
   indexHelm: "https://indexhelm.pages.dev",

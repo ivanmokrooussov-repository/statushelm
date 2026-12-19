@@ -1,0 +1,17 @@
+---
+import { sites } from "../config";
+import { brandFamily, brandLead } from "../lib/brand";
+
+const familyLink = "Helm Hub";
+const familySplit = brandFamily.indexOf(familyLink);
+if (familySplit < 0) throw new Error("Brand family sentence no longer contains the Helm Hub link text.");
+const familyBefore = brandFamily.slice(0, familySplit);
+const familyAfter = brandFamily.slice(familySplit + familyLink.length);
+---
+<section class="block note" id="what-statushelm-is">
+  <h2>What StatusHelm is</h2>
+  <p>{brandLead}</p>
+  <p>
+    {familyBefore}<a href={sites.helmHub} rel="noopener">{familyLink}</a>{familyAfter}
+  </p>
+</section>
