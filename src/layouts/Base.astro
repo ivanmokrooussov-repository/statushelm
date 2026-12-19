@@ -41,5 +41,6 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <Header />
     <main id="content" tabindex="-1"><div class:list={["wrap", { wide }]}><slot /></div></main>
     <Footer />
+    <!-- Cloudflare Web Analytics --><script is:inline type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9f8b16a1eb094ae493c3791e875bfa05"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>
