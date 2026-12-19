@@ -1,6 +1,6 @@
 # StatusHelm
 
-StatusHelm is a static website: free checks for a website's health, plus a directory of uptime, status-page, observability, and hosting services. After you build it, the site is a folder of plain files. There is no server to run, no accounts, and no tracking script.
+StatusHelm is a static website: free checks for a website's health, plus a directory of uptime, status-page, observability, and hosting services. After you build it, the site is a folder of plain files. There is no server to run and no accounts. The pages load Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
 
 The checks run in the browser. A few ask a public service (DNS-over-HTTPS, a certificate lookup, an HTTP-header lookup, or RDAP). The page names that service. If the service does not answer, the page says so.
 
@@ -88,7 +88,7 @@ Do not connect this repository to Git. When you are ready to publish, deploy by 
 3. In the Cloudflare dashboard, create or open a Pages project (the intended name is `statushelm`).
 4. Upload the **contents** of the `dist` folder (Direct Upload).
 5. Leave environment variables empty. The site does not use any.
-6. Do not turn on Cloudflare Web Analytics, and do not paste a tracking snippet. The site has no tracking scripts and no cookies.
+6. Cloudflare Web Analytics is already in `src/layouts/Base.astro`. Do not add a second analytics snippet.
 
 There is no build command and no output-directory setting on Cloudflare’s side when you use Direct Upload. The output directory on your computer is `dist`.
 

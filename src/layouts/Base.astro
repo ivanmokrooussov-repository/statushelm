@@ -15,6 +15,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="PF9Xh4hE-6ic0xql30uQrj_NSd4Xw17VSC448TwlFn8" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -41,5 +42,6 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <Header />
     <main id="content" tabindex="-1"><div class:list={["wrap", { wide }]}><slot /></div></main>
     <Footer />
+    <!-- Cloudflare Web Analytics --><script is:inline type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9f8b16a1eb094ae493c3791e875bfa05"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>
