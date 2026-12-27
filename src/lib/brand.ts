@@ -1,4 +1,4 @@
-import { siteName, siteUrl, sites } from "../config.ts";
+import { contactEmail, publisherFirstName, siteName, siteUrl, sites } from "../config.ts";
 import { checks } from "./checks.ts";
 import { guides } from "./guides.ts";
 import { services } from "./services.ts";
@@ -44,6 +44,11 @@ export function organizationJsonLd(): Record<string, unknown> {
       name: "Helm Hub",
       url: sites.helmHub,
     },
+    founder: {
+      "@type": "Person",
+      name: publisherFirstName,
+    },
+    email: contactEmail,
   };
 }
 

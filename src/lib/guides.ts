@@ -130,7 +130,7 @@ export const guides: Guide[] = [
     title: "What to check when a website is down | StatusHelm",
     h1: "What to check when a website is down",
     description: "A short order of checks when a site will not load: your connection, DNS, the certificate, and the HTTP status.",
-    lede: "Work from the outside in. Most 'it is down' reports are one of four things: only your connection, the name no longer points anywhere, the certificate is old, or the server is answering with an error.",
+    lede: "If a website will not load, check in this order: another network, DNS, the certificate date, the HTTP status, then the domain expiry. Most reports are one of those, not a mystery outage.",
     sections: [
       {
         h: "1. Is it only you?",
@@ -497,6 +497,158 @@ export const guides: Guide[] = [
     collectionSlug: "free-hosting-allowance",
     alsoCheckSlugs: ["sla-calculator", "http-check"],
     related: ["vps-vs-managed-hosting", "choose-hosting-for-a-small-business", "set-up-free-uptime-monitoring", "read-an-uptime-percentage"],
+  },
+  {
+    slug: "http-502-503-504",
+    title: "HTTP 502, 503, and 504: what they mean | StatusHelm",
+    h1: "What HTTP 502, 503, and 504 mean",
+    description: "A plain reading of 502 Bad Gateway, 503 Service Unavailable, and 504 Gateway Timeout, with a worked check order.",
+    lede: "502, 503, and 504 all mean a visitor did not get the page. They are not the same failure. 502 is a bad answer from the server behind a gateway. 503 is the site saying it cannot answer right now. 504 is a gateway that waited too long.",
+    links: [
+      { href: "/tools/status-codes/", label: "Status code guide" },
+      { href: "/tools/http-check/", label: "HTTP status and headers" },
+    ],
+    sections: [
+      {
+        h: "The short difference",
+        ul: [
+          "502 Bad Gateway: a server in the middle got a bad answer from the server behind it. The front door answered. The app behind it did not give a usable reply.",
+          "503 Service Unavailable: the site is temporarily unable to answer, often because it is overloaded or down for maintenance. A Retry-After header, when present, is the wait the server asked for.",
+          "504 Gateway Timeout: a server in the middle waited too long for the server behind it. The request may still be running on the origin, or the origin may be stuck.",
+        ],
+      },
+      {
+        h: "A worked check",
+        ol: [
+          "Open the HTTP check and paste the address visitors use, including https://.",
+          "Read the lookup section. If the status line is 502, 503, or 504, that is the code the public lookup received. The browser section may hide the code; that hide is not a different diagnosis.",
+          "If you see 503, look for a maintenance page or a host status page. If you see 502 or 504, the host or a proxy in front of the app is the first place to look.",
+          "Check DNS and the certificate only after the status line. A name that does not resolve, or a certificate warning, is a different failure from a 5xx.",
+        ],
+      },
+      {
+        h: "What these codes are not",
+        p: [
+          "They are not a 404. A 404 means there is no page at that address. They are not proof that every visitor saw the same code. After the site answers again, the incident-note generator can draft what visitors saw.",
+        ],
+      },
+    ],
+    tableTitle: "Checks to open after a 5xx",
+    checkSlugs: ["http-check", "status-codes", "dns-lookup", "tls-certificate"],
+    related: ["when-a-site-is-down", "write-an-incident-note", "set-up-free-uptime-monitoring"],
+  },
+  {
+    slug: "read-security-headers",
+    title: "How to read website security headers | StatusHelm",
+    h1: "How to read website security headers",
+    description: "What HSTS, CSP, and X-Frame-Options do, how to copy your own headers, and how to read a missing header without treating it as a grade.",
+    lede: "HTTP security headers are labels on a response. HSTS tells the browser to stay on HTTPS. Content-Security-Policy lists where the page may load scripts and other pieces from. X-Frame-Options is an older way to say whether other sites may embed the page.",
+    links: [
+      { href: "/tools/security-headers/", label: "Security header explainer" },
+      { href: "/tools/http-check/", label: "HTTP status and headers" },
+    ],
+    sections: [
+      {
+        h: "How to get the headers",
+        ol: [
+          "Open the HTTP check and paste your site address. The lookup section lists the headers a public service received.",
+          "Or open your browser's network panel, reload the page, and copy the response headers.",
+          "Paste them into the security-header explainer, one header per line, as Name: value.",
+        ],
+      },
+      {
+        h: "What to read first",
+        ul: [
+          "strict-transport-security: present means the browser is told to keep using HTTPS for a while. Read the max-age value. A missing header is not a grade.",
+          "content-security-policy: present means the page listed allowed sources. A present header can still be loose. This site does not score the policy.",
+          "x-frame-options: DENY or SAMEORIGIN is the older framing control. A content security policy frame-ancestors rule is the newer way.",
+          "x-content-type-options: nosniff tells the browser not to guess the file type.",
+        ],
+      },
+      {
+        h: "A three-line example",
+        p: [
+          "Paste strict-transport-security: max-age=31536000, x-content-type-options: nosniff, and server: example. The explainer marks the first two as present and lists server under other lines, because server is not one of the security headers in the guide. Every other name in the guide is listed as not in the paste.",
+        ],
+      },
+    ],
+    tableTitle: "Tools for this job",
+    checkSlugs: ["security-headers", "http-check", "tls-certificate"],
+    related: ["when-a-site-is-down", "http-502-503-504", "point-a-domain"],
+  },
+  {
+    slug: "choose-uptime-monitoring",
+    title: "How to choose an uptime monitor | StatusHelm",
+    h1: "How to choose an uptime monitoring service",
+    description: "A plain way to choose a hosted or self-hosted uptime monitor from the free-plan facts in this directory.",
+    lede: "Start with the job: a hosted check that emails you, a status page visitors can read, or software you run yourself. Then read the free-plan row. A larger monitor count is not a quality score.",
+    links: [
+      { href: "/collections/free-hosted-uptime/", label: "Free hosted uptime" },
+      { href: "/roundups/best-free-uptime-monitoring/", label: "Best free uptime monitoring" },
+    ],
+    sections: [
+      {
+        h: "Match the free plan to the job",
+        ul: [
+          "If you want the most free hosted monitors in this directory, UptimeRobot's pricing page lists 50 monitors at a 5-minute interval.",
+          "If you want a 1-minute free interval, HetrixTools lists 15 uptime monitors checked every minute.",
+          "If you want a free SSL monitor named on the plan, StatusCake lists one SSL monitor. HetrixTools' pricing page also lists SSL authenticity and expiry monitoring on Free.",
+          "If you will run the monitor yourself, Uptime Kuma is self-hosted software. You supply the server.",
+        ],
+      },
+      {
+        h: "Questions that decide it",
+        ol: [
+          "Do you need a status page on the free plan? UptimeRobot, Better Stack, Cronitor, Instatus, and Atlassian Statuspage name one on a free plan. Read the row.",
+          "Do you need cron or heartbeat checks? Healthchecks.io, Cronitor, and Better Stack describe those on a free plan.",
+          "Is a trial enough? Oh Dear shows a 10-day trial and did not show a permanent free plan.",
+          "After you pick one, add the monitor the same day the site goes live. Then use the HTTP check here when an alert arrives.",
+        ],
+      },
+    ],
+    tableTitle: "Hosted monitors with a free plan on their own page",
+    collectionSlug: "free-hosted-uptime",
+    related: ["set-up-free-uptime-monitoring", "watch-a-cron-job", "make-a-status-page", "when-a-site-is-down"],
+  },
+  {
+    slug: "watch-a-cron-job",
+    title: "How to get alerted when a cron job stops | StatusHelm",
+    h1: "How to get alerted when a scheduled cron job stops running",
+    description: "A cron job that never runs does not fail a website check. Use a heartbeat: the job pings a URL when it finishes, and you are alerted when the ping does not arrive.",
+    lede: "A website monitor cannot see a backup script that never answers the web. A heartbeat check waits for the job to ping a unique URL. If the ping is late, you get the alert.",
+    links: [
+      { href: "/collections/cron-and-heartbeats/", label: "Cron and heartbeat tools" },
+      { href: "/compare/healthchecks-vs-cronitor/", label: "Healthchecks.io vs Cronitor" },
+    ],
+    sections: [
+      {
+        h: "The shape of a heartbeat",
+        ol: [
+          "Create a check in a tool that listens for pings. Healthchecks.io's homepage says 20 cron jobs are free, with no credit card.",
+          "Copy the ping URL it gives you.",
+          "Add a request to that URL at the end of the job, after the work succeeded.",
+          "Set the period to how often the job should run, and a grace time a little longer than the job usually takes.",
+          "Stop the job once on purpose, if you can do that safely, and confirm the alert. Then turn the job back on.",
+        ],
+      },
+      {
+        h: "What the directory rows say",
+        ul: [
+          "Healthchecks.io is built for this job and can also be run yourself.",
+          "Cronitor's free Hacker plan lists 5 monitors, and the page says every plan includes cron and heartbeat checks.",
+          "Better Stack's free plan lists 10 monitors and heartbeats.",
+        ],
+      },
+      {
+        h: "What a heartbeat does not do",
+        p: [
+          "It does not prove the backup file is restorable. It only proves the job reached the ping. Keep a separate restore test. A website uptime check is still useful for the public site.",
+        ],
+      },
+    ],
+    tableTitle: "Tools whose free plans describe cron or heartbeats",
+    collectionSlug: "cron-and-heartbeats",
+    related: ["choose-uptime-monitoring", "set-up-free-uptime-monitoring", "when-a-site-is-down"],
   },
 ];
 

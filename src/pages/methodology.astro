@@ -1,11 +1,35 @@
 ---
 import Base from "../layouts/Base.astro";
+import SharePage from "../components/SharePage.astro";
+import { contactEmail, publisherFirstName } from "../config";
 import { FREE_LABEL } from "../lib/format";
+import { breadcrumbJsonLd, webPageJsonLd } from "../lib/schema";
 ---
-<Base title="Methodology | StatusHelm" description="How StatusHelm copies free-plan facts, locations, and a starting price, what unknown means, and why there are no ratings.">
+<Base
+  title="Methodology | StatusHelm"
+  description="How StatusHelm copies free-plan facts, locations, and a starting price, what unknown means, and why there are no ratings."
+  jsonLd={[
+    webPageJsonLd("/methodology/", "Methodology", "How StatusHelm copies free-plan facts, locations, and a starting price, what unknown means, and why there are no ratings."),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Methodology", path: "/methodology/" },
+    ]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Methodology</span></nav>
   <h1>Methodology</h1>
   <p class="lede">The directory is a dated copy of what each vendor's own page said. It is not a lab test or a review score.</p>
+  <div class="answer-box">
+    <p><strong>Direct answer.</strong> {publisherFirstName} publishes StatusHelm. A fact is written down only when it was on the vendor's own page on the date shown. If that page could not be read, the old date stays and the row says so. Nothing here is a ranking.</p>
+  </div>
+  <h2>How a fact is gathered</h2>
+  <ol>
+    <li>Open the vendor's own pricing, product, or docs page. A review site is not a source.</li>
+    <li>Copy only what that page printed: a free plan, a trial, a starting price, a location list, or a limit.</li>
+    <li>Write <em>unknown</em> when the page did not say, or when the page refused the read.</li>
+    <li>Keep the address that was opened, and the day it was opened.</li>
+    <li>On a later check, change the date only for a row whose pages were opened again that day.</li>
+  </ol>
   <h2>What gets written down</h2>
   <ul>
     <li>Whether a free plan, a trial, or neither was shown.</li>
@@ -22,12 +46,16 @@ import { FREE_LABEL } from "../lib/format";
     <li>Star ratings, speed scores, “editor’s choice”, or a winner on a comparison page.</li>
     <li>A price that was not on the pricing page, including a renewal price the page did not print.</li>
     <li>A guess. If the page did not say, or the site refused the read, the row says {FREE_LABEL.unknown}.</li>
+    <li>A claim that a product was load-tested here. The browser checks show a named lookup. They are not a monitor running from several cities.</li>
   </ul>
+  <h2>Editorial note</h2>
+  <p>Pages are drafted in plain language so a visitor can decide what to open next. Affiliate links, when they exist, are labelled and do not change a fact or the alphabetical order. A comparison page repeats the two stored rows. A verdict, when one is shown, is a reading of those rows, not a score.</p>
   <h2>The hosting chooser</h2>
   <p>The chooser applies the answers to those rows. It prefers a free plan when you ask for one, and it drops a host that did not list your region. It does not sort by price. It does not send or save the answers.</p>
   <h2>Order</h2>
   <p>Services are alphabetical by name. A collection uses a written rule, then alphabetical order inside it. An affiliate link, when one exists, does not move a row.</p>
   <h2>Checks</h2>
   <p>Browser checks show the answer a named public service returned, or the result of arithmetic in the page. They do not invent a status code when the browser is not allowed to read one. Certificate transparency via crt.sh is not used: that service did not allow this page to read it.</p>
-  <p>Facts go stale. The date on the row is the day that page was read, not a promise that the plan is still the same.</p>
+  <p>Facts go stale. The date on the row is the day that page was read, not a promise that the plan is still the same. Corrections go to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+  <SharePage />
 </Base>

@@ -1,12 +1,20 @@
 # StatusHelm
 
-StatusHelm is a static website: free checks for a website's health, plus a directory of uptime, status-page, observability, and hosting services. After you build it, the site is a folder of plain files. There is no server to run and no accounts. The pages load Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
+StatusHelm is live at [https://status.helmhubtools.com](https://status.helmhubtools.com). It is a free static website: browser checks for a website's health, plus a directory of uptime, status-page, observability, and hosting services. After you build it, the site is a folder of plain files. There is no server to run and no accounts. The pages load Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
+
+Visitors can:
+
+- Run nine website-health checks: DNS lookup, certificate check, HTTP status and headers, security-header explainer, robots.txt and sitemap checker, domain registration lookup, uptime calculator, incident-note generator, and HTTP status-code guide.
+- Share a check by copying the page address after a lookup. Tools that take a domain or URL keep that value in the address so the same check can be opened again.
+- Browse 43 monitoring and hosting services, with free-plan facts copied from each vendor's own page and a date.
+- Compare two services side by side, open a best-for collection, or answer the hosting chooser. Nothing is ranked, and no answer is stored.
+- Read short guides on outages, DNS, status pages, hosting, and moving a site.
 
 The checks run in the browser. A few ask a public service (DNS-over-HTTPS, a certificate lookup, an HTTP-header lookup, or RDAP). The page names that service. If the service does not answer, the page says so.
 
 The directory facts live in `src/data/services.ts`. Hosting providers are in `src/data/hosting.ts` and are merged into that list. If a fact was not on the vendor's page, the file says `unknown`. It does not guess, and it does not store ratings. A starting price is copied only when the official pricing page showed one, into `starting_price`, with no dollar sign in the file. Locations are copied only from the vendor's own page.
 
-This repository is not deployed. The site is meant to be published later at [https://statushelm.pages.dev](https://statushelm.pages.dev) by uploading the `dist` folder. Nothing in this repo turns publishing on.
+The old address `https://statushelm.pages.dev` redirects to the helmhubtools.com site.
 
 ## Update a service
 
@@ -58,8 +66,9 @@ These were dropped because a static page could not get a real answer:
 - `src/lib` — the rules: categories, guides, comparisons, and the check logic.
 - `src/data/services.ts` — the monitoring facts. Hosting facts are in `src/data/hosting.ts` and merged in here.
 - `src/lib/chooser.ts` — the hosting quiz. It does not store answers.
-- `src/config.ts` — the site name, the public address, the contact link, and `affiliateLinks`.
-- `public` — the icon, the share image, `robots.txt`, and the extra response headers.
+- `src/config.ts` — the site name, the public address, the contact addresses, and `affiliateLinks`.
+- `public` — the icon, the share image, `robots.txt`, the IndexNow key file, `llms.txt`, and the extra response headers.
+- `scripts/submit-indexnow.mjs` — submits sitemap URLs to IndexNow. Do not run it from CI. Use `npm run indexnow:dry` to print the plan without sending.
 
 ## Build
 
@@ -79,13 +88,17 @@ npm run preview
 
 `npm run dev` is only for editing on your own computer.
 
+## IndexNow
+
+The key file is published at `/124490f06e19182b89a084390bee1214.txt`. After the live site is updated, the owner can run `npm run indexnow` to submit the sitemap URLs to `https://api.indexnow.org/indexnow`. That submission is a manual step. This repository does not send it on its own.
+
 ## Cloudflare Pages
 
-Do not connect this repository to Git. When you are ready to publish, deploy by **Direct Upload**:
+The live site is [https://status.helmhubtools.com](https://status.helmhubtools.com). Deploy by **Direct Upload**:
 
 1. Install Node.js 22.
 2. In this folder, run `npm install`, then `npm run build`.
-3. In the Cloudflare dashboard, create or open a Pages project (the intended name is `statushelm`).
+3. In the Cloudflare dashboard, open the Pages project for this site.
 4. Upload the **contents** of the `dist` folder (Direct Upload).
 5. Leave environment variables empty. The site does not use any.
 6. Cloudflare Web Analytics is already in `src/layouts/Base.astro`. Do not add a second analytics snippet.
@@ -103,4 +116,4 @@ The public address is set in two places. If you use a different domain, change b
 - `site` in `astro.config.mjs`
 - `siteUrl` in `src/config.ts`
 
-Contact already points at `https://mokrooussov.gumroad.com`. Change `contactUrl` in `src/config.ts` if that address changes.
+Contact is `hello@helmhubtools.com`. The publisher page is `https://mokrooussov.gumroad.com`. Change `contactEmail` or `contactUrl` in `src/config.ts` if those addresses change.

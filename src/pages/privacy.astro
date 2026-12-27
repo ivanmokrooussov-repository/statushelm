@@ -1,8 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import { affiliateDisclosure, siteName } from "../config";
+import { breadcrumbJsonLd, webPageJsonLd } from "../lib/schema";
 ---
-<Base title={`Privacy | ${siteName}`} description={`${siteName} sets no cookies and runs checks in the browser. A few checks send a domain or URL to a public API.`}>
+<Base
+  title={`Privacy | ${siteName}`}
+  description={`${siteName} sets no cookies and runs checks in the browser. A few checks send a domain or URL to a public API.`}
+  jsonLd={[
+    webPageJsonLd("/privacy/", `Privacy | ${siteName}`, `${siteName} sets no cookies and runs checks in the browser.`),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy", path: "/privacy/" }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Privacy</span></nav>
   <h1>Privacy</h1>
   <p class="lede">This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. There are no advertising scripts and no accounts. Text you type into a local check is not uploaded.</p>
@@ -18,7 +26,7 @@ import { affiliateDisclosure, siteName } from "../config";
     <li><strong>Domain registration.</strong> The domain goes to <code>data.iana.org</code> (the public RDAP list) and then to the registry server IANA lists for that ending.</li>
   </ul>
   <h2>The host</h2>
-  <p>The site is planned to be hosted on Cloudflare Pages. The host processes connection data such as IP address and the page requested, under the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare privacy policy</a>. Publishing has not been turned on from this repository.</p>
+  <p>The site is hosted on Cloudflare Pages at status.helmhubtools.com. The host processes connection data such as IP address and the page requested, under the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare privacy policy</a>.</p>
   <h2>Links</h2>
   <p>{affiliateDisclosure} The list is on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page. Links to other sites are governed by those sites.</p>
 </Base>

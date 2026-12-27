@@ -9,19 +9,23 @@ export const siteName = "StatusHelm";
 export const tagline = "Free website checks, and a plain-language directory of monitoring and hosting";
 
 /** Keep this in sync with `site` in astro.config.mjs. No trailing slash. */
-export const siteUrl = "https://statushelm.pages.dev";
+export const siteUrl = "https://status.helmhubtools.com";
 
 export const contactUrl = "https://mokrooussov.gumroad.com";
+export const contactEmail = "hello@helmhubtools.com";
+export const publisherFirstName = "Ivan";
+/** Day this release re-read vendor pages that could be opened. */
+export const factsCheckedOn = "2026-12-27";
 
 /** Sibling sites. These are not affiliate links. */
 export const sites = {
-  helmHub: "https://helmhub.pages.dev",
-  dataHelm: "https://datahelm.pages.dev",
-  utilityHelm: "https://utilityhelm.pages.dev",
-  recordHelm: "https://recordhelm.pages.dev",
-  indexHelm: "https://indexhelm.pages.dev",
-  privateAsync: "https://privateasync.pages.dev",
-  aiModelReviewHub: "https://ai-model-review-hub.pages.dev",
+  helmHub: "https://helmhubtools.com",
+  dataHelm: "https://data.helmhubtools.com",
+  utilityHelm: "https://utility.helmhubtools.com",
+  recordHelm: "https://record.helmhubtools.com",
+  indexHelm: "https://index.helmhubtools.com",
+  privateAsync: "https://async.helmhubtools.com",
+  aiModelReviewHub: "https://ai.helmhubtools.com",
   x: "https://x.com/Mokroousso49370",
 } as const;
 

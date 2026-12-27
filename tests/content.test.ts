@@ -18,8 +18,8 @@ describe("brand clarity", () => {
     assert.match(brandLead, /^StatusHelm is a free website that /);
     assert.match(brandLead, /9 website-health checks/);
     assert.match(brandLead, /43 uptime, status-page, observability, and hosting services/);
-    assert.match(brandLead, /10 short guides/);
-    assert.match(brandLead, /23 of the listed services showed a free plan/);
+    assert.match(brandLead, /14 short guides/);
+    assert.match(brandLead, /24 of the listed services showed a free plan/);
     assert.match(brandFamily, /part of the Helm Hub family/);
     assert.match(brandFamily, /not statushelm\.com/);
     assert.match(brandFamily, /not Helm, the Kubernetes package manager/);
@@ -30,8 +30,8 @@ describe("brand clarity", () => {
   it("puts only the existing X profile in sameAs", () => {
     assert.deepEqual(sameAs, [sites.x]);
     assert.equal(sites.x, "https://x.com/Mokroousso49370");
-    assert.equal(sites.helmHub, "https://helmhub.pages.dev");
-    assert.equal(sites.dataHelm, "https://datahelm.pages.dev");
+    assert.equal(sites.helmHub, "https://helmhubtools.com");
+    assert.equal(sites.dataHelm, "https://data.helmhubtools.com");
     for (const entry of [organizationJsonLd(), websiteJsonLd()]) {
       assert.equal(entry["@context"], "https://schema.org");
       assert.deepEqual(entry.alternateName, alternateName);
@@ -43,7 +43,7 @@ describe("brand clarity", () => {
     assert.equal(organizationJsonLd()["@type"], "Organization");
     assert.equal(websiteJsonLd()["@type"], "WebSite");
     const parent = organizationJsonLd().parentOrganization as { url: string };
-    assert.equal(parent.url, "https://helmhub.pages.dev");
+    assert.equal(parent.url, "https://helmhubtools.com");
   });
 });
 
@@ -80,6 +80,7 @@ describe("cited pages", () => {
     const verdictSlugs = comparisons.filter((pair) => pair.verdict).map((pair) => pair.slug).sort();
     assert.deepEqual(verdictSlugs, [
       "better-stack-vs-statuscake",
+      "netlify-vs-vercel",
       "uptime-kuma-vs-uptimerobot",
       "uptimerobot-vs-oh-dear",
     ]);
@@ -96,15 +97,16 @@ describe("cited pages", () => {
     assert.match(note("better-stack"), /1 status page/);
     assert.match(note("statuscake"), /1 SSL monitor/);
     assert.match(note("hetrixtools"), /15 uptime monitors/);
-    assert.match(note("hetrixtools"), /1-minute/);
+    assert.match(note("hetrixtools"), /every minute/);
     assert.match(note("oh-dear"), /10-day free trial/);
-    assert.match(note("updown"), /100,000 free credits/);
+    assert.match(note("updown"), /1 credit equals 1 check/);
     assert.match(note("healthchecks"), /20 cron jobs/);
     assert.match(note("pingdom"), /did not show a permanent free plan/);
     assert.match(note("cachet"), /No hosted plan was shown/);
     assert.match(note("uptime-kuma"), /No hosted plan was shown/);
-    assert.equal(requireService("instatus").free_note.includes("status page"), false);
-    assert.match(requireService("instatus").free_note, /15 monitors, checked every 2 minutes/);
+    assert.match(requireService("instatus").free_note, /status page/);
+    assert.match(requireService("instatus").free_note, /15 monitors checked every 2 minutes/);
+    assert.equal(requireService("atlassian-statuspage").free_tier, "yes");
     for (const roundup of roundups) {
       const presented = presentRoundup(roundup);
       assert.match(presented.checkedNote, /^Checked December 2026/);

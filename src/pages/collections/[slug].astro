@@ -1,20 +1,36 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ServiceTable from "../../components/ServiceTable.astro";
+import SharePage from "../../components/SharePage.astro";
 import { affiliateDisclosure } from "../../config";
 import { collectionServices, collections } from "../../lib/collections";
 import { anyAffiliate } from "../../lib/links";
+import { breadcrumbJsonLd, collectionPageJsonLd, itemListJsonLd } from "../../lib/schema";
 export function getStaticPaths() {
   return collections.map((collection) => ({ params: { slug: collection.slug }, props: { collection } }));
 }
 const { collection } = Astro.props;
 const list = collectionServices(collection);
 ---
-<Base wide title={collection.title} description={collection.description}>
+<Base
+  wide
+  title={collection.title}
+  description={collection.description}
+  jsonLd={[
+    collectionPageJsonLd(`/collections/${collection.slug}/`, collection.name, collection.description),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Collections", path: "/collections/" },
+      { name: collection.name, path: `/collections/${collection.slug}/` },
+    ]),
+    itemListJsonLd(collection.name, `/collections/${collection.slug}/`, list.map((service) => ({ name: service.name, path: `/services/${service.id}/` }))),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/collections/">Collections</a> / <span>{collection.name}</span></nav>
   <h1>{collection.name}</h1>
-  <p class="lede">{collection.lede}</p>
+  <div class="answer-box"><p class="lede">{collection.lede}</p></div>
   <p><strong>Rule.</strong> {collection.rule}</p>
+  <SharePage />
   {anyAffiliate(list) && <p class="aff-note">{affiliateDisclosure}</p>}
   <ServiceTable list={list} />
 </Base>

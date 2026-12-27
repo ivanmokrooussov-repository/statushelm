@@ -37,7 +37,7 @@ export const collections: Collection[] = [
     description: "Services that include a status page on a free plan, or a status page you host yourself.",
     lede: "A status page is the public note visitors read during an outage. These listings either include one on a free plan or are a status page you run yourself.",
     rule: "A status page is named on the free plan, or the project is a self-hosted status page.",
-    ids: ["better-stack", "cachet", "cronitor", "uptimerobot"],
+    ids: ["atlassian-statuspage", "better-stack", "cachet", "cronitor", "instatus", "uptimerobot"],
   },
   {
     slug: "cron-and-heartbeats",

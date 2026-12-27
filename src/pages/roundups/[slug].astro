@@ -6,6 +6,7 @@ import { domainLabel } from "../../lib/brand";
 import { FREE_LABEL, OSS_LABEL, checkedDecember2026, longDate, sourceLabel } from "../../lib/format";
 import { anyAffiliate } from "../../lib/links";
 import { presentRoundup, roundups } from "../../lib/roundups";
+import { breadcrumbJsonLd } from "../../lib/schema";
 export function getStaticPaths() {
   return roundups.map((roundup) => ({ params: { slug: roundup.slug }, props: { roundup } }));
 }
@@ -36,6 +37,11 @@ const modified = [...new Set(presented.list.map((service) => service.date_verifi
         acceptedAnswer: { "@type": "Answer", text: faq.a },
       })),
     },
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Roundups", path: "/roundups/" },
+      { name: roundup.h1, path: `/roundups/${roundup.slug}/` },
+    ]),
   ]}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/roundups/">Roundups</a> / <span>{roundup.h1}</span></nav>
