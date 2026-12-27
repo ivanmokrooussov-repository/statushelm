@@ -45,6 +45,22 @@ export function formatDuration(totalMinutes: number): string {
   return sign + parts.join(", ");
 }
 
+/** Compact duration for the downtime chart, rounded to the nearest second. */
+export function formatChartDuration(totalMinutes: number): string {
+  const totalSeconds = Math.round(Math.abs(totalMinutes) * 60);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const parts: string[] = [];
+  if (days) parts.push(`${days} d`);
+  if (hours) parts.push(`${hours} h`);
+  if (minutes) parts.push(`${minutes} min`);
+  if (seconds) parts.push(`${seconds} s`);
+  if (parts.length === 0) parts.push("0 s");
+  return parts.join(" ");
+}
+
 export function formatMinutes(totalMinutes: number): string {
   const rounded = Math.round(totalMinutes * 100) / 100;
   return `${rounded.toLocaleString("en-US", { maximumFractionDigits: 2 })} minutes`;

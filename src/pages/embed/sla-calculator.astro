@@ -1,0 +1,49 @@
+---
+import "../../styles/global.css";
+import CheckForm from "../../components/CheckForm.astro";
+import { siteName, siteUrl } from "../../config";
+import { checkCopy } from "../../lib/checkCopy";
+import { checkBySlug } from "../../lib/checks";
+import { CALCULATOR_PATH } from "../../lib/uptimeChart";
+
+const check = checkBySlug.get("sla-calculator")!;
+const copy = checkCopy[check.slug];
+const canonical = new URL("/embed/sla-calculator/", siteUrl).href;
+const calculatorUrl = new URL(CALCULATOR_PATH, siteUrl).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{check.name} | {siteName}</title>
+    <meta name="description" content={copy.answer} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b1f33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="embed-body">
+    <a class="skip" href="#content">Skip to content</a>
+    <main id="content" tabindex="-1">
+      <div class="embed-wrap">
+        <p class="embed-credit">
+          <a href={calculatorUrl} target="_blank" rel="noopener">Calculator by StatusHelm</a>
+        </p>
+        <h1>{check.name}</h1>
+        <p class="small">{check.summary}</p>
+        <div id="tool-app" data-tool={check.slug}>
+          <p class="note-local">This runs in your browser. Nothing you type is uploaded.</p>
+          <CheckForm slug={check.slug} />
+          <div data-out aria-live="polite"></div>
+          <noscript><p class="note-net">This check needs JavaScript. It still runs on your device. This site does not receive what you type.</p></noscript>
+        </div>
+      </div>
+    </main>
+    <!-- Cloudflare Web Analytics --><script is:inline type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9f8b16a1eb094ae493c3791e875bfa05"}'></script><!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
+<script>
+  import { boot } from "../../scripts/boot";
+  boot();
+</script>

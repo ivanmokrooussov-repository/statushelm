@@ -24,6 +24,7 @@ const dates = [...new Set(services.map((service) => service.date_verified))].sor
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
   <h1>About {siteName}</h1>
   <Brand />
+  <p>This {siteName} is the free website-health checks and uptime calculator site at status.helmhubtools.com. It is part of the Helm Hub family and is published by {publisherFirstName}. It is not affiliated with other projects or products that use the same name, such as statushelm.com.</p>
   <p>{publisherFirstName} publishes it. There is no account and no database. The services sit in {categories.length} categories. {siteName} is not run by the companies it lists.</p>
   <p>Some checks have to ask a public service, because a web page cannot see another site's DNS or certificate on its own. Those pages name the service and what is sent. They show the answer they got. They do not fill a gap with a made-up result.</p>
   <p>Directory facts were copied from each vendor's own pages on {dates.join(", ")}. When a page did not say, the row says unknown. A starting price is copied only when that vendor's pricing page showed one. Tables are alphabetical. No vendor pays to be listed or to move up.</p>

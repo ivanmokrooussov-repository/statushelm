@@ -148,6 +148,18 @@ table.tools caption { caption-side: top; text-align: left; font-weight: 700; pad
 .toc ol { margin: .4rem 0 0; padding-left: 1.2rem; }
 pre.record { background: var(--navy); color: #dbe7f3; padding: .9rem 1rem; border-radius: 8px; overflow-x: auto; font-size: .86rem; white-space: pre-wrap; border-left: 4px solid var(--green); }
 .share-row { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin: 1rem 0; }
+.chart-figure { margin: 1rem 0 1.2rem; }
+.chart-figure img { display: block; width: min(100%, 800px); height: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.chart-figure figcaption { margin-top: .45rem; }
+.chart-highlight { background: #eef6ff; }
+.chart-table th, .chart-table td { white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+#chart, #work-it-out, #share-chart, article section { scroll-margin-top: 5.5rem; }
+.copy-box { margin: 1rem 0; }
+.embed-body { background: var(--bg); }
+.embed-wrap { width: min(40rem, calc(100% - 1.5rem)); margin: 0 auto; padding: 1rem 0 1.4rem; }
+.embed-wrap h1 { font-size: 1.45rem; margin: .2rem 0 .4rem; }
+.embed-credit { margin: 0 0 .6rem; font-size: .95rem; }
 .answer-box { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 1rem 0 1.2rem; }
 .answer-box p { margin: .35rem 0; }
 .note-local, .note-net { border-radius: 8px; padding: .75rem .95rem; }

@@ -10,6 +10,9 @@ export default defineConfig({
   build: { format: "directory" },
   integrations: [
     sitemap({
+      filter(page) {
+        return !new URL(page).pathname.startsWith("/embed/");
+      },
       serialize(item) {
         const path = new URL(item.url).pathname;
         item.lastmod = lastmodForPath(path);

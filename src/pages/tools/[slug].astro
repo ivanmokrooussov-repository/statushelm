@@ -1,12 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import CheckForm from "../../components/CheckForm.astro";
+import CopySnippet from "../../components/CopySnippet.astro";
 import { siteName, siteUrl } from "../../config";
 import { domainLabel } from "../../lib/brand";
 import { checkCopy } from "../../lib/checkCopy";
 import { checks } from "../../lib/checks";
 import { downtimeMinutes, formatDuration, PERIODS } from "../../lib/sla";
 import { STATUS_CODES } from "../../lib/statuscodes";
+import { calculatorEmbedHtml } from "../../lib/uptimeChart";
 export function getStaticPaths() {
   return checks.map((check) => ({ params: { slug: check.slug }, props: { check } }));
 }
@@ -83,6 +85,7 @@ const targets = [99, 99.5, 99.9, 99.95, 99.99, 99.999];
           </tbody>
         </table>
       </div>
+      <p>The full chart of allowed downtime for a day, a week, a month, and a year is on the <a href="/guides/read-an-uptime-percentage/#chart">uptime percentage guide</a>.</p>
     )}
     {check.slug === "status-codes" && (
       <>
@@ -140,6 +143,13 @@ const targets = [99, 99.5, 99.9, 99.95, 99.99, 99.999];
   <h2>How to use it</h2>
   <ol>{check.steps.map((step) => <li>{step}</li>)}</ol>
   {check.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  {check.slug === "sla-calculator" && (
+    <section>
+      <h2>Embed this calculator</h2>
+      <p>Another website can place this calculator in an iframe. The embedded page uses the same calculator and links back here.</p>
+      <CopySnippet code={calculatorEmbedHtml} label="Copy iframe code" />
+    </section>
+  )}
   <h2>Related tools</h2>
   <ul class="guide-list">
     {related.map((item) => (
