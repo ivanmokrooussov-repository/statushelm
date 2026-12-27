@@ -63,10 +63,10 @@ describe("headers, robots, and notes", () => {
   });
 
   it("lets the longer allow rule win", () => {
-    const file = parseRobots("User-agent: *\nDisallow: /private\nAllow: /private/ok\nSitemap: https://statushelm.pages.dev/sitemap-index.xml\n");
+    const file = parseRobots("User-agent: *\nDisallow: /private\nAllow: /private/ok\nSitemap: https://status.helmhubtools.com/sitemap-index.xml\n");
     assert.equal(decidePath(file, "/private/secret", "*").allowed, false);
     assert.equal(decidePath(file, "/private/ok", "*").allowed, true);
-    assert.equal(file.sitemaps[0], "https://statushelm.pages.dev/sitemap-index.xml");
+    assert.equal(file.sitemaps[0], "https://status.helmhubtools.com/sitemap-index.xml");
   });
 
   it("counts sitemap addresses", () => {

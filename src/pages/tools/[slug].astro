@@ -58,7 +58,16 @@ const targets = [99, 99.5, 99.9, 99.95, 99.99, 99.999];
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / <span>{check.name}</span></nav>
   <h1>{check.name}</h1>
   <p class="lede">{check.summary}</p>
-  <p>{copy.answer}</p>
+  <div class="answer-box"><p>{copy.answer}</p></div>
+  {["dns-lookup", "tls-certificate", "http-check", "domain-registration", "sla-calculator"].includes(check.slug) && (
+    <p class="small">After a check, the address bar holds the domain, URL, or calculator inputs so you can copy that link and open the same check again.</p>
+  )}
+  {check.slug === "status-codes" && (
+    <section>
+      <h2>502, 503, and 504</h2>
+      <p>502 Bad Gateway means a server in the middle got a bad answer from the server behind it. 503 Service Unavailable means the site is temporarily unable to answer, often because it is overloaded or down for maintenance. 504 Gateway Timeout means a server in the middle waited too long. A longer reading is in the <a href="/guides/http-502-503-504/">502, 503, and 504 guide</a>.</p>
+    </section>
+  )}
   <div id="tool-app" data-tool={check.slug}>
     <p class={check.sends ? "note-net" : "note-local"}>{check.sends ?? "This runs in your browser. Nothing you type is uploaded."}</p>
     <CheckForm slug={check.slug} />

@@ -10,7 +10,7 @@ import { guides } from "../lib/guides";
 import { roundups } from "../lib/roundups";
 import { services, servicesInCategory } from "../lib/services";
 const free = services.filter((service) => service.free_tier === "yes").length;
-const featuredGuides = ["set-up-free-uptime-monitoring", "vps-vs-managed-hosting", "choose-hosting-for-a-small-business", "move-a-site"].map((slug) => guides.find((guide) => guide.slug === slug)!);
+const featuredGuides = ["when-a-site-is-down", "http-502-503-504", "choose-uptime-monitoring", "point-a-domain", "set-up-free-uptime-monitoring", "choose-hosting-for-a-small-business"].map((slug) => guides.find((guide) => guide.slug === slug)!);
 const hostingCollections = ["static-site", "cheap-vps-europe", "cheap-vps-north-america", "wordpress-hosting", "paas-for-beginners", "free-hosting-allowance"].map((slug) => collections.find((item) => item.slug === slug)!);
 ---
 <Base
@@ -101,6 +101,6 @@ const hostingCollections = ["static-site", "cheap-vps-europe", "cheap-vps-north-
   </section>
   <section class="block note">
     <h2>How the directory stays honest</h2>
-    <p>A fact is copied only when it was on the vendor’s page on the date shown. If the page did not say, the row says unknown. There are no star ratings and no prices for paid plans. Order is alphabetical. <a href="/methodology/">Read the methodology</a>.</p>
+    <p>A fact is copied only when it was on the vendor’s page on the date shown. If the page did not say, the row says unknown. There are no star ratings. A starting price appears only when that vendor’s pricing page printed one. Order is alphabetical. <a href="/methodology/">Read the methodology</a>.</p>
   </section>
 </Base>

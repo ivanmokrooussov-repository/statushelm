@@ -1,13 +1,21 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { comparisonTopic, comparisons } from "../../lib/comparisons";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/schema";
 import { serviceById } from "../../lib/services";
 const groups = [
   ["Hosting", comparisons.filter((pair) => comparisonTopic(pair) === "hosting")],
   ["Monitoring and status pages", comparisons.filter((pair) => comparisonTopic(pair) === "monitoring")],
 ] as const;
 ---
-<Base title="Compare monitoring and hosting | StatusHelm" description="Side-by-side comparisons of uptime tools and hosts. Each page repeats the facts from the vendors' own pages. No winner is picked.">
+<Base
+  title="Compare monitoring and hosting | StatusHelm"
+  description="Side-by-side comparisons of uptime tools and hosts. Each page repeats the facts from the vendors' own pages. No winner is picked."
+  jsonLd={[
+    collectionPageJsonLd("/compare/", "Compare two services", "Side-by-side comparisons of uptime tools and hosts."),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Compare", path: "/compare/" }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Compare</span></nav>
   <h1>Compare two services</h1>
   <p class="lede">Each page puts two rows side by side. It is not a test, a ranking, or a price quote. A starting price is repeated only when the vendor's pricing page listed one. Pages that open with a verdict also date the table Checked December 2026. Longer readings of a whole category are on the <a href="/roundups/">roundups</a>.</p>

@@ -1,8 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { guides } from "../../lib/guides";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/schema";
 ---
-<Base title="Guides | StatusHelm" description="Plain-language guides to uptime monitoring, status pages, outages, and choosing hosting.">
+<Base
+  title="Guides | StatusHelm"
+  description="Plain-language guides to uptime monitoring, status pages, outages, security headers, cron alerts, and choosing hosting."
+  jsonLd={[
+    collectionPageJsonLd("/guides/", "Guides", "Plain-language guides to uptime monitoring, status pages, outages, and hosting."),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides/" }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Guides</span></nav>
   <h1>Guides</h1>
   <p class="lede">Short explanations in ordinary language. They link to the checks and to the directory rows, which carry the dates and the sources.</p>

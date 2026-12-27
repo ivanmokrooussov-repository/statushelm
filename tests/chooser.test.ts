@@ -29,7 +29,7 @@ describe("hosting chooser", () => {
 
   it("suggests managed WordPress in Europe when the bill should stay small", () => {
     const names = ids({ site: "wordpress", comfort: "hands-off", budget: "low", traffic: "small", region: "europe" });
-    assert.deepEqual(names, ["kinsta", "siteground"]);
+    assert.deepEqual(names, ["hostinger", "kinsta", "siteground"]);
   });
 
   it("suggests European virtual servers when you want the machine", () => {

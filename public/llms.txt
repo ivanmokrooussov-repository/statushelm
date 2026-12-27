@@ -1,0 +1,46 @@
+# StatusHelm
+
+> StatusHelm is a free website at https://status.helmhubtools.com. Ivan publishes it. It runs nine website-health checks in the browser and lists 43 uptime, status-page, observability, and hosting services from each vendor's own pages. It is part of the Helm Hub family. It is not statushelm.com, and it is not Helm, the Kubernetes package manager.
+
+Facts are copied only when they were on the vendor's page on the date shown. Unknown means the page did not say. There are no star ratings. A starting price appears only when the official pricing page printed one. Order is alphabetical.
+
+## Checks
+
+- [Website checks](https://status.helmhubtools.com/tools/): all nine browser checks
+- [DNS lookup](https://status.helmhubtools.com/tools/dns-lookup/): A, AAAA, CNAME, NS, MX, TXT, and CAA from Cloudflare or Google
+- [Certificate check](https://status.helmhubtools.com/tools/tls-certificate/): the TLS certificate a public lookup sees on port 443, including the expiry date
+- [HTTP status and headers](https://status.helmhubtools.com/tools/http-check/): status line and headers from a public lookup
+- [Security headers](https://status.helmhubtools.com/tools/security-headers/): paste headers and read HSTS, CSP, X-Frame-Options, and related headers
+- [Domain registration](https://status.helmhubtools.com/tools/domain-registration/): RDAP lookup for registrar and expiry dates the registry published
+- [Uptime calculator](https://status.helmhubtools.com/tools/sla-calculator/): 99.9% of a 30-day month is 43.2 minutes of downtime
+- [Incident note](https://status.helmhubtools.com/tools/postmortem/): a plain incident note that stays in the browser
+- [HTTP status codes](https://status.helmhubtools.com/tools/status-codes/): including 502, 503, and 504
+
+## Choosing a service
+
+- [Directory](https://status.helmhubtools.com/directory/)
+- [Free hosted uptime](https://status.helmhubtools.com/collections/free-hosted-uptime/)
+- [Free status page](https://status.helmhubtools.com/collections/free-status-page/)
+- [Cron and heartbeats](https://status.helmhubtools.com/collections/cron-and-heartbeats/)
+- [Cheap VPS in Europe](https://status.helmhubtools.com/collections/cheap-vps-europe/)
+- [Free hosting allowance](https://status.helmhubtools.com/collections/free-hosting-allowance/)
+- [Netlify vs Vercel](https://status.helmhubtools.com/compare/netlify-vs-vercel/)
+- [Compare](https://status.helmhubtools.com/compare/)
+
+## Guides
+
+- [When a website will not load](https://status.helmhubtools.com/guides/when-a-site-is-down/)
+- [Point a domain at a new host](https://status.helmhubtools.com/guides/point-a-domain/)
+- [Move a site](https://status.helmhubtools.com/guides/move-a-site/)
+- [Choose hosting for a small business](https://status.helmhubtools.com/guides/choose-hosting-for-a-small-business/)
+- [HTTP 502, 503, and 504](https://status.helmhubtools.com/guides/http-502-503-504/)
+- [Read security headers](https://status.helmhubtools.com/guides/read-security-headers/)
+- [Choose an uptime monitor](https://status.helmhubtools.com/guides/choose-uptime-monitoring/)
+- [Watch a cron job](https://status.helmhubtools.com/guides/watch-a-cron-job/)
+
+## Trust
+
+- [About](https://status.helmhubtools.com/about/)
+- [Methodology](https://status.helmhubtools.com/methodology/)
+- [Privacy](https://status.helmhubtools.com/privacy/)
+- Contact: hello@helmhubtools.com

@@ -1,11 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Visit from "../../components/Visit.astro";
+import SharePage from "../../components/SharePage.astro";
 import { affiliateDisclosure, siteUrl } from "../../config";
 import { categoryByName } from "../../lib/categories";
+import { collections } from "../../lib/collections";
 import { comparisons } from "../../lib/comparisons";
 import { FREE_LABEL, OSS_LABEL, longDate, sourceLabel } from "../../lib/format";
 import { anyAffiliate } from "../../lib/links";
+import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/schema";
 import { services, servicesInCategory } from "../../lib/services";
 export function getStaticPaths() {
   return services.map((service) => ({ params: { id: service.id }, props: { service } }));
@@ -14,26 +17,29 @@ const { service } = Astro.props;
 const category = categoryByName(service.category)!;
 const others = servicesInCategory(service.category).filter((item) => item.id !== service.id);
 const pairs = comparisons.filter((pair) => pair.left === service.id || pair.right === service.id);
+const inCollections = collections.filter((collection) => collection.ids.includes(service.id));
 const pageUrl = new URL(`/services/${service.id}/`, siteUrl).href;
+const answer = `${service.name} is listed under ${category.name}. On ${longDate(service.date_verified)}, the vendor pages showed: ${FREE_LABEL[service.free_tier].toLowerCase()}. ${service.free_note}`;
 ---
 <Base
   title={`${service.name}: free plan and sources | StatusHelm`}
   description={`${service.description} Checked ${longDate(service.date_verified)}.`}
-  jsonLd={{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
-      { "@type": "ListItem", position: 2, name: category.name, item: new URL(`/categories/${category.slug}/`, siteUrl).href },
-      { "@type": "ListItem", position: 3, name: service.name, item: pageUrl },
-    ],
-  }}
+  jsonLd={[
+    webPageJsonLd(`/services/${service.id}/`, `${service.name}: free plan and sources`, answer),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: category.name, path: `/categories/${category.slug}/` },
+      { name: service.name, path: `/services/${service.id}/` },
+    ]),
+  ]}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/categories/${category.slug}/`}>{category.name}</a> / <span>{service.name}</span></nav>
   <div class="tool-head">
     <span class="glyph" aria-hidden="true">{category.icon}</span>
     <div><h1>{service.name}</h1><p class="lede">{service.description}</p></div>
   </div>
+  <div class="answer-box"><p><strong>Direct answer.</strong> {answer}</p></div>
+  <SharePage label={`Copy a link to ${service.name}`} />
   {anyAffiliate([service]) && <p class="aff-note">{affiliateDisclosure}</p>}
   <p><Visit service={service} /></p>
   <table class="facts-table">
@@ -59,6 +65,12 @@ const pageUrl = new URL(`/services/${service.id}/`, siteUrl).href;
   <h2>Pages checked</h2>
   <ul class="links">{service.source_urls.map((url) => <li><a href={url} rel="noopener nofollow" target="_blank">{sourceLabel(url)}</a></li>)}</ul>
   <p><a href={`/alternatives/${service.id}/`}>Alternatives to {service.name}</a></p>
+  {inCollections.length > 0 && (
+    <>
+      <h2>Collections that include {service.name}</h2>
+      <ul class="chips">{inCollections.map((collection) => <li><a href={`/collections/${collection.slug}/`}>{collection.name}</a></li>)}</ul>
+    </>
+  )}
   {pairs.length > 0 && (
     <>
       <h2>Side by side</h2>

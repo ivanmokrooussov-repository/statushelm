@@ -68,7 +68,7 @@ async function lookupDns(form: HTMLFormElement): Promise<string> {
   const note = type === "common"
     ? "<p class=\"small\">Common records are A, AAAA, CNAME, NS, MX, TXT, and CAA. An empty section means this resolver returned no records of that type.</p>"
     : "";
-  return note + blocks.join("");
+  return `${note}${blocks.join("")}<p class="share-row"><button type="button" class="btn ghost" data-copy-link>Copy a link to this check</button></p>`;
 }
 
 function renderDoh(resolver: ResolverId, host: string, type: string, data: { Status: number; AD?: boolean; Comment?: string; Answer?: { name: string; TTL: number; data: string }[] }): string {
@@ -79,10 +79,27 @@ function renderDoh(resolver: ResolverId, host: string, type: string, data: { Sta
     : `<table class="facts-table"><thead><tr><th>Name</th><th>TTL (seconds)</th><th>Data</th></tr></thead><tbody>${answers
       .map((record) => `<tr><td>${escapeHtml(record.name)}</td><td>${escapeHtml(String(record.TTL))}</td><td class="mono">${escapeHtml(txtValue(record.data))}</td></tr>`)
       .join("")}</tbody></table>`;
+  const nx = data.Status === 3
+    ? "<p>NXDOMAIN means this resolver says the name is not in DNS. That is not the same as a website returning an error. Check the spelling, then the registration lookup if the name should exist.</p>"
+    : "";
   return `<article class="result-card"><h3>${escapeHtml(resolverLabel(resolver))} · ${escapeHtml(type)}</h3>
     <p>Query <code>${escapeHtml(host)}</code>. Status <strong>${escapeHtml(status)}</strong>. Authenticated data (AD): <strong>${data.AD ? "yes" : "no"}</strong>.</p>
+    ${nx}
     ${data.Comment ? `<p class="small">${escapeHtml(data.Comment)}</p>` : ""}
     ${table}</article>`;
+}
+
+function certCovers(host: string, names: string[]): boolean {
+  const needle = host.toLowerCase();
+  return names.some((name) => {
+    const value = name.toLowerCase();
+    if (value === needle) return true;
+    if (value.startsWith("*.")) {
+      const rest = needle.split(".").slice(1).join(".");
+      return rest === value.slice(2);
+    }
+    return false;
+  });
 }
 
 interface CertResponse {
@@ -119,7 +136,13 @@ async function lookupCert(form: HTMLFormElement): Promise<string> {
       ? `${days.toLocaleString("en-US")} days until the not-after date, by this device's clock.`
       : `The not-after date is ${Math.abs(days).toLocaleString("en-US")} days in the past, by this device's clock.`;
   }
-  const names = (cert.alternate_names ?? []).map((name) => `<li><code>${escapeHtml(name)}</code></li>`).join("");
+  const listed = cert.alternate_names ?? [];
+  const names = listed.map((name) => `<li><code>${escapeHtml(name)}</code></li>`).join("");
+  const covers = listed.length === 0
+    ? "The response did not include a names list, so this page cannot say whether the name you typed is on the certificate."
+    : certCovers(host, listed)
+      ? `The name ${host} is on this certificate, or is covered by a wildcard on it.`
+      : `The name ${host} is not in the names list. A browser can warn even when the not-after date is still in the future.`;
   return `${rows([
     ["Domain asked", escapeHtml(host)],
     ["Issued to", escapeHtml(cert.issued_to || "not provided")],
@@ -129,7 +152,8 @@ async function lookupCert(form: HTMLFormElement): Promise<string> {
     ["Serial", `<span class="mono">${escapeHtml(cert.serial_number || "not provided")}</span>`],
     ["Fingerprint", `<span class="mono">${escapeHtml(cert.fingerprint || "not provided")}</span>`],
     ["Protocol", escapeHtml(cert.protocol || "not provided")],
-  ])}<p>${escapeHtml(life)}</p><h3>Names on the certificate</h3>${names ? `<ul>${names}</ul>` : "<p>No names were in the response.</p>"}<p class="small">These fields are what networkcalc.com reported from port 443. This page did not open its own TLS connection, and this is not a certificate-transparency search.</p>`;
+  ])}<p>${escapeHtml(life)}</p><p>${escapeHtml(covers)}</p><h3>Names on the certificate</h3>${names ? `<ul>${names}</ul>` : "<p>No names were in the response.</p>"}<p class="small">These fields are what networkcalc.com reported from port 443. This page did not open its own TLS connection, and this is not a certificate-transparency search.</p>
+  <p class="share-row"><button type="button" class="btn ghost" data-copy-link>Copy a link to this check</button></p>`;
 }
 
 async function lookupHttp(form: HTMLFormElement): Promise<string> {
@@ -156,7 +180,19 @@ async function remoteHeaders(url: URL): Promise<string> {
       ${location ? `<p>Location: <code>${escapeHtml(location.value)}</code></p>` : ""}
       <table class="facts-table"><tbody>${headerRows}</tbody></table></article>`;
   }).join("");
-  return `<h3>From the public lookup</h3><p class="small">api.hackertarget.com requested the address and returned this text. Asking it took about ${elapsed.toLocaleString("en-US")} ms. That number is the lookup, not the site's own response time. ${parsed.hops.length === 1 ? "One response was included." : `${parsed.hops.length} responses were included.`}</p>${hops}`;
+  const last = parsed.hops.at(-1);
+  let headerNote = "";
+  if (last?.headers.length) {
+    try {
+      const review = reviewHeaders(last.headers.map((header) => `${header.name}: ${header.value}`).join("\n"));
+      const present = review.found.map((row) => row.guide.name).join(", ") || "none of the common security headers";
+      headerNote = `<article class="result-card"><h3>Security headers on the last response</h3><p>Present: ${escapeHtml(present)}. Missing from that paste: ${escapeHtml(review.missing.map((guide) => guide.name).join(", ") || "none")}.</p><p class="small">This is a reading aid, not a grade. Open the <a href="/tools/security-headers/">security-header explainer</a> to paste the same lines and read each note. A guide to HSTS, CSP, and X-Frame-Options is at <a href="/guides/read-security-headers/">how to read security headers</a>.</p></article>`;
+    } catch {
+      headerNote = "";
+    }
+  }
+  return `<h3>From the public lookup</h3><p class="small">api.hackertarget.com requested the address and returned this text. Asking it took about ${elapsed.toLocaleString("en-US")} ms. That number is the lookup, not the site's own response time. ${parsed.hops.length === 1 ? "One response was included." : `${parsed.hops.length} responses were included.`}</p>${hops}${headerNote}
+  <p class="share-row"><button type="button" class="btn ghost" data-copy-link>Copy a link to this check</button></p>`;
 }
 
 async function browserReach(url: URL): Promise<string> {
@@ -278,7 +314,8 @@ async function lookupRdap(form: HTMLFormElement): Promise<string> {
   <h3>Status</h3>${view.statuses.length ? `<ul>${view.statuses.map((status) => `<li>${escapeHtml(status)}</li>`).join("")}</ul>` : "<p>No status values were in the response.</p>"}
   <h3>Events</h3>${events ? `<ul>${events}</ul>` : "<p>No events were in the response.</p>"}
   <h3>Name servers</h3>${servers ? `<ul>${servers}</ul>` : "<p>No name servers were in the response.</p>"}
-  <p class="small">This is the registry record the RDAP server returned. Contact details are often withheld. Confirm a date on the registry's own site before you renew or transfer.</p>`;
+  <p class="small">This is the registry record the RDAP server returned. Contact details are often withheld. Confirm a date on the registry's own site before you renew or transfer.</p>
+  <p class="share-row"><button type="button" class="btn ghost" data-copy-link>Copy a link to this check</button></p>`;
 }
 
 function calculateSla(form: HTMLFormElement): string {
@@ -289,12 +326,14 @@ function calculateSla(form: HTMLFormElement): string {
     const down = Number(field(form, "amount"));
     const percent = availabilityPercent(down, period.minutes);
     return `<p>In a <strong>${escapeHtml(period.label)}</strong>, ${escapeHtml(formatMinutes(down))} of downtime is <strong>${escapeHtml(formatPercent(percent))}</strong> availability.</p>
-      <p class="small">${escapeHtml(formatDuration(down))} down, out of ${escapeHtml(formatDuration(period.minutes))}.</p>`;
+      <p class="small">${escapeHtml(formatDuration(down))} down, out of ${escapeHtml(formatDuration(period.minutes))}.</p>
+      <p class="share-row"><button type="button" class="btn ghost" data-copy-link>Copy a link to this calculation</button></p>`;
   }
   const percent = Number(field(form, "amount"));
   const down = downtimeMinutes(percent, period.minutes);
-  return `<p><strong>${escapeHtml(formatPercent(percent))}</strong> availability over a <strong>${escapeHtml(period.label)}</strong> allows <strong>${escapeHtml(formatDuration(down))}</strong> of downtime.</p>
-    <p class="small">That is ${escapeHtml(formatMinutes(down))} out of ${escapeHtml(formatDuration(period.minutes))}.</p>`;
+    return `<p><strong>${escapeHtml(formatPercent(percent))}</strong> availability over a <strong>${escapeHtml(period.label)}</strong> allows <strong>${escapeHtml(formatDuration(down))}</strong> of downtime.</p>
+      <p class="small">That is ${escapeHtml(formatMinutes(down))} out of ${escapeHtml(formatDuration(period.minutes))}.</p>
+      <p class="share-row"><button type="button" class="btn ghost" data-copy-link>Copy a link to this calculation</button></p>`;
 }
 
 function buildNote(form: HTMLFormElement): string {

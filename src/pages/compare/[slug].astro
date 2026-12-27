@@ -1,9 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Visit from "../../components/Visit.astro";
+import SharePage from "../../components/SharePage.astro";
 import { affiliateDisclosure, siteName, siteUrl } from "../../config";
 import { domainLabel } from "../../lib/brand";
 import { comparisons } from "../../lib/comparisons";
+import { articleJsonLd, breadcrumbJsonLd } from "../../lib/schema";
 import { FREE_LABEL, OSS_LABEL, checkedDecember2026, longDate, sourceLabel } from "../../lib/format";
 import { anyAffiliate } from "../../lib/links";
 import { requireService } from "../../lib/services";
@@ -28,13 +30,26 @@ const rows: [string, string, string][] = [
 <Base
   title={pair.verdict ? `${left.name} vs ${right.name} | ${siteName} (${domainLabel})` : `${left.name} vs ${right.name} | ${siteName}`}
   description={pair.verdict ? `Verdict. ${pair.verdict}` : pair.description}
-  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: `${left.name} vs ${right.name}`, description: pair.verdict ? `Verdict. ${pair.verdict}` : pair.description, dateModified: [left.date_verified, right.date_verified].sort().at(-1), mainEntityOfPage: new URL(`/compare/${pair.slug}/`, siteUrl).href }}
+  jsonLd={[
+    articleJsonLd({
+      path: `/compare/${pair.slug}/`,
+      headline: `${left.name} vs ${right.name}`,
+      description: pair.verdict ? `Verdict. ${pair.verdict}` : pair.description,
+      dateModified: [left.date_verified, right.date_verified].sort().at(-1),
+    }),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Compare", path: "/compare/" },
+      { name: `${left.name} vs ${right.name}`, path: `/compare/${pair.slug}/` },
+    ]),
+  ]}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/compare/">Compare</a> / <span>{left.name} vs {right.name}</span></nav>
   <h1>{left.name} vs {right.name}</h1>
-  {pair.verdict && <p class="lede"><strong>Verdict.</strong> {pair.verdict}</p>}
+  {pair.verdict && <div class="answer-box"><p class="lede"><strong>Verdict.</strong> {pair.verdict}</p></div>}
   <p class={pair.verdict ? undefined : "lede"}>{pair.lede}</p>
-  <p>The table is only what those pages showed. It does not pick a winner. A starting price appears only when that provider's pricing page listed one.</p>
+  <p>The table is only what those pages showed. It does not pick a winner. A starting price appears only when that provider's pricing page listed one. Use the free-plan row first if you need a plan at no charge, then the starting price if both are paid.</p>
+  <SharePage />
   {pair.verdict && <p>{checkedDecember2026}. Each Last checked cell is the day that vendor's page was read.</p>}
   {anyAffiliate(both) && <p class="aff-note">{affiliateDisclosure}</p>}
   <div class="table-scroll">

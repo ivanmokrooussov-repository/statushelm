@@ -1,11 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ServiceTable from "../../components/ServiceTable.astro";
-import { affiliateDisclosure, siteUrl } from "../../config";
+import SharePage from "../../components/SharePage.astro";
+import { affiliateDisclosure } from "../../config";
 import { checks } from "../../lib/checks";
 import { guideServices, guides } from "../../lib/guides";
 import { anyAffiliate } from "../../lib/links";
 import { longDate } from "../../lib/format";
+import { articleJsonLd, breadcrumbJsonLd } from "../../lib/schema";
 export function getStaticPaths() {
   return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
 }
@@ -19,12 +21,25 @@ const related = guide.related.map((slug) => guides.find((item) => item.slug === 
 <Base
   title={guide.title}
   description={guide.description}
-  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: guide.h1, description: guide.description, dateModified: dates.at(-1) ?? "2026-12-06", mainEntityOfPage: new URL(`/guides/${guide.slug}/`, siteUrl).href }}
+  jsonLd={[
+    articleJsonLd({
+      path: `/guides/${guide.slug}/`,
+      headline: guide.h1,
+      description: guide.description,
+      dateModified: dates.at(-1) ?? "2026-12-27",
+    }),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides/" },
+      { name: guide.h1, path: `/guides/${guide.slug}/` },
+    ]),
+  ]}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{guide.h1}</span></nav>
   <article>
     <h1>{guide.h1}</h1>
-    <p class="lede">{guide.lede}</p>
+    <div class="answer-box"><p class="lede">{guide.lede}</p></div>
+    <SharePage />
     {guide.links && guide.links.length > 0 && (
       <ul class="chips">{guide.links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
     )}

@@ -47,7 +47,7 @@ export const roundups: Roundup[] = [
     slug: "best-free-status-page-tools",
     h1: "Best free status page tools",
     description: "A short verdict and a comparison of free status page tools, using only what each vendor's own page said. Checked December 2026.",
-    verdict: "UptimeRobot, Better Stack, and Cronitor each name a status page on a free plan. Cachet is an open-source status page you run yourself, and the page we checked did not show a hosted plan. Instatus is left out of the table because its free-plan text lists 15 monitors checked every 2 minutes and does not name a status page. This is not a quality ranking.",
+    verdict: "UptimeRobot, Better Stack, Cronitor, Instatus, and Atlassian Statuspage each name a status page on a free plan. Cachet is an open-source status page you run yourself, and the page we checked did not show a hosted plan. This is not a quality ranking.",
     paragraphs: [
       "Best on this page means a status page is named on the free plan, or the project is a status page you run yourself. It is not a score. The same services are listed alphabetically, with the rule written out, on the collection page linked below.",
     ],
@@ -77,7 +77,7 @@ export const roundups: Roundup[] = [
     slug: "best-free-uptime-monitoring",
     h1: "Best free uptime monitoring",
     description: "A short verdict and a comparison of hosted uptime monitors with a free plan on the vendor's own page. Checked December 2026.",
-    verdict: `The hosted monitors whose own pages showed a free website or endpoint check are ${hostedNames}. The largest free monitor count in those notes is UptimeRobot's 50, at a 5-minute interval. The shortest free interval in those notes is HetrixTools at 1 minute, for 15 monitors, and that vendor's pricing page could not be read. StatusCake's free note is the one that lists an SSL monitor. This is not a paid ranking.`,
+    verdict: `The hosted monitors whose own pages showed a free website or endpoint check are ${hostedNames}. The largest free monitor count in those notes is UptimeRobot's 50, at a 5-minute interval. The shortest free interval in those notes is HetrixTools at 1 minute, for 15 monitors. StatusCake's free note lists an SSL monitor. HetrixTools' pricing page also lists SSL authenticity and expiry monitoring on the free plan. This is not a paid ranking.`,
     paragraphs: [
       "Best on this page means the vendor's page shows a free plan with a website, endpoint, or uptime monitor. Self-hosted software and trial-only offers are in the alternatives roundup, not in this table. The alphabetical collection linked below uses the same rule and does not add a verdict.",
     ],

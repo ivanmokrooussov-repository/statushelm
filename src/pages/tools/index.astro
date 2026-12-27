@@ -3,8 +3,17 @@ import Base from "../../layouts/Base.astro";
 import { siteName } from "../../config";
 import { domainLabel } from "../../lib/brand";
 import { checks } from "../../lib/checks";
+import { breadcrumbJsonLd, itemListJsonLd, webPageJsonLd } from "../../lib/schema";
 ---
-<Base title={`Website checks | ${siteName} (${domainLabel})`} description="Free browser checks for DNS, certificates, HTTP status, security headers, robots.txt, domain registration, uptime math, and incident notes. This is statushelm.pages.dev, not statushelm.com.">
+<Base
+  title={`Website checks | ${siteName} (${domainLabel})`}
+  description="Free browser checks for DNS, certificates, HTTP status, security headers, robots.txt, domain registration, uptime math, and incident notes. This is status.helmhubtools.com, not statushelm.com."
+  jsonLd={[
+    webPageJsonLd("/tools/", "Website checks", "Free browser checks for DNS, certificates, HTTP status, security headers, robots.txt, domain registration, uptime math, and incident notes."),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Tools", path: "/tools/" }]),
+    itemListJsonLd("Website checks", "/tools/", checks.map((check) => ({ name: check.name, path: `/tools/${check.slug}/` }))),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Tools</span></nav>
   <h1>Website checks</h1>
   <p class="lede">These run in your browser. A few have to ask a public service, and those pages say what is sent. If a service does not answer, the page says so. It does not fill the gap.</p>

@@ -1,0 +1,28 @@
+---
+interface Props { label?: string }
+const { label = "Copy a link to this page" } = Astro.props;
+---
+<p class="share-row">
+  <button class="btn ghost" type="button" data-share-page>{label}</button>
+  <span class="small" data-share-status hidden></span>
+</p>
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-share-page]");
+  const status = document.querySelector<HTMLElement>("[data-share-status]");
+  button?.addEventListener("click", async () => {
+    const href = location.href;
+    try {
+      await navigator.clipboard.writeText(href);
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Link copied.";
+      }
+      button.textContent = "Link copied";
+    } catch {
+      if (status) {
+        status.hidden = false;
+        status.textContent = href;
+      }
+    }
+  });
+</script>

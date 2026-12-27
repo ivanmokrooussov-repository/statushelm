@@ -1,11 +1,17 @@
 ---
-import { affiliateDisclosure, siteName, sites } from "../config";
+import { affiliateDisclosure, contactEmail, siteName, sites } from "../config";
 const links: [string, string][] = [
+  ["/tools/", "Tools"],
+  ["/guides/", "Guides"],
+  ["/collections/", "Collections"],
+  ["/categories/", "Categories"],
   ["/affiliate-disclosure/", "Affiliate disclosure"],
   ["/privacy/", "Privacy"],
   ["/about/", "About"],
   ["/methodology/", "Methodology"],
+  [`mailto:${contactEmail}`, "Contact"],
   ["/sitemap-index.xml", "Sitemap"],
+  ["/llms.txt", "llms.txt"],
   [sites.helmHub, "Helm Hub"],
   [sites.dataHelm, "DataHelm"],
   [sites.utilityHelm, "UtilityHelm"],

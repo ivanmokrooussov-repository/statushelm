@@ -1,9 +1,17 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { categories } from "../../lib/categories";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/schema";
 import { servicesInCategory } from "../../lib/services";
 ---
-<Base title="Categories | StatusHelm" description="Uptime monitoring, status pages, observability, cloud servers, app hosting, and shared hosting.">
+<Base
+  title="Categories | StatusHelm"
+  description="Uptime monitoring, status pages, observability, cloud servers, app hosting, and shared hosting."
+  jsonLd={[
+    collectionPageJsonLd("/categories/", "Categories", "Uptime monitoring, status pages, observability, and hosting categories."),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Categories", path: "/categories/" }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Categories</span></nav>
   <h1>Categories</h1>
   <ul class="cat-grid">

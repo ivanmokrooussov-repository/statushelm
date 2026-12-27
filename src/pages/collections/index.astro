@@ -1,8 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { collections } from "../../lib/collections";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/schema";
 ---
-<Base title="Best-for collections | StatusHelm" description="Collections of monitoring and hosting services chosen by a written rule, such as a free plan with no credit card. Not a ranking.">
+<Base
+  title="Best-for collections | StatusHelm"
+  description="Collections of monitoring and hosting services chosen by a written rule, such as a free plan with no credit card. Not a ranking."
+  jsonLd={[
+    collectionPageJsonLd("/collections/", "Best for a specific job", "Collections chosen by a written rule."),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Collections", path: "/collections/" }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Collections</span></nav>
   <h1>Best for a specific job</h1>
   <p class="lede">Each collection follows a rule you can read. The services inside are alphabetical. Nothing here is a score or a paid placement. For a short verdict and a table dated Checked December 2026, see the <a href="/roundups/">roundups</a>.</p>
