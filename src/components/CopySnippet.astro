@@ -1,0 +1,38 @@
+---
+interface Props {
+  code: string;
+  label?: string;
+}
+const { code, label = "Copy code" } = Astro.props;
+---
+<div class="copy-box">
+  <pre class="record" data-copy-source>{code}</pre>
+  <p class="share-row">
+    <button class="btn ghost" type="button" data-copy-snippet>{label}</button>
+    <span class="small" data-copy-status hidden></span>
+  </p>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>(".copy-box")) {
+    const button = box.querySelector<HTMLButtonElement>("[data-copy-snippet]");
+    const source = box.querySelector<HTMLElement>("[data-copy-source]");
+    const status = box.querySelector<HTMLElement>("[data-copy-status]");
+    button?.addEventListener("click", async () => {
+      const text = source?.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+        if (status) {
+          status.hidden = false;
+          status.textContent = "Code copied.";
+        }
+      } catch {
+        button.textContent = "Copy failed. Select the code instead.";
+        if (status) {
+          status.hidden = false;
+          status.textContent = "Copy failed. Select the code instead.";
+        }
+      }
+    });
+  }
+</script>

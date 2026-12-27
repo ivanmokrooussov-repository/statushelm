@@ -9,7 +9,7 @@ import { relFor, visitLink } from "../src/lib/links.ts";
 import { incidentMarkdown } from "../src/lib/postmortem.ts";
 import { decidePath, parseRobots, summarizeSitemap } from "../src/lib/robots.ts";
 import { services } from "../src/lib/services.ts";
-import { availabilityPercent, downtimeMinutes, formatDuration, PERIODS } from "../src/lib/sla.ts";
+import { availabilityPercent, downtimeMinutes, formatChartDuration, formatDuration, PERIODS } from "../src/lib/sla.ts";
 
 describe("affiliate links", () => {
   it("sends only the four approved services through their tracking URLs", () => {
@@ -50,6 +50,12 @@ describe("uptime math", () => {
   it("turns 99% of a 30-day month into 7 hours and 12 minutes", () => {
     const month = PERIODS.find((period) => period.id === "month30")!;
     assert.equal(formatDuration(downtimeMinutes(99, month.minutes)), "7 hours, 12 minutes");
+  });
+
+  it("formats chart durations in the compact units used on the downtime table", () => {
+    assert.equal(formatChartDuration(14.4), "14 min 24 s");
+    assert.equal(formatChartDuration(1.008), "1 min");
+    assert.equal(formatChartDuration(0.0144), "1 s");
   });
 });
 

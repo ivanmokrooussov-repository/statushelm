@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ServiceTable from "../../components/ServiceTable.astro";
 import SharePage from "../../components/SharePage.astro";
+import UptimeDowntimeChart from "../../components/UptimeDowntimeChart.astro";
 import { affiliateDisclosure } from "../../config";
 import { checks } from "../../lib/checks";
 import { guideServices, guides } from "../../lib/guides";
@@ -17,6 +18,7 @@ const linkedChecks = (guide.checkSlugs ?? []).map((slug) => checks.find((check) 
 const alsoChecks = (guide.alsoCheckSlugs ?? []).map((slug) => checks.find((check) => check.slug === slug)!);
 const dates = [...new Set(list.map((service) => service.date_verified))].sort();
 const related = guide.related.map((slug) => guides.find((item) => item.slug === slug)!);
+const showUptimeChart = guide.slug === "read-an-uptime-percentage";
 ---
 <Base
   title={guide.title}
@@ -46,6 +48,13 @@ const related = guide.related.map((slug) => guides.find((item) => item.slug === 
     <aside class="toc"><strong>On this page</strong>
       <ol>
         {guide.sections.map((section, index) => <li><a href={`#s${index}`}>{section.h}</a></li>)}
+        {showUptimeChart && (
+          <>
+            <li><a href="#chart">The downtime chart</a></li>
+            <li><a href="#work-it-out">How to work it out yourself</a></li>
+            <li><a href="#share-chart">Share this chart</a></li>
+          </>
+        )}
         <li><a href="#listed">{guide.tableTitle}</a></li>
       </ol>
     </aside>
@@ -57,6 +66,7 @@ const related = guide.related.map((slug) => guides.find((item) => item.slug === 
         {section.ol && <ol>{section.ol.map((item) => <li>{item}</li>)}</ol>}
       </section>
     ))}
+    {showUptimeChart && <UptimeDowntimeChart />}
     <section id="listed">
       <h2>{guide.tableTitle}</h2>
       {linkedChecks.length > 0 ? (

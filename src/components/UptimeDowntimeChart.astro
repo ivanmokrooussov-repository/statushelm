@@ -1,0 +1,59 @@
+---
+import CopySnippet from "./CopySnippet.astro";
+import {
+  CHART_IMAGE_ALT,
+  CHART_IMAGE_PATH,
+  CHART_PERIODS,
+  chartRows,
+  chartShareHtml,
+} from "../lib/uptimeChart";
+const rows = chartRows();
+---
+<section id="chart">
+  <h2>The downtime chart</h2>
+  <p>The table lists how much downtime 99%, 99.5%, 99.9%, 99.95%, 99.99% and 99.999% allow over 1 day, 1 week, a 30-day month, a 31-day month and a 365-day year. The 99.9% row is marked because that is the figure people most often quote.</p>
+  <figure class="chart-figure">
+    <img
+      src={CHART_IMAGE_PATH}
+      alt={CHART_IMAGE_ALT}
+      width="800"
+      height="560"
+    />
+    <figcaption class="small">Allowed downtime for common uptime percentages. A year is counted as 365 days. Free to share with credit to StatusHelm.</figcaption>
+  </figure>
+  <p class="small" id="chart-table-label">Allowed downtime, rounded to the nearest second</p>
+  <div class="table-scroll">
+    <table class="tools chart-table" aria-labelledby="chart-table-label">
+      <caption class="visually-hidden">Allowed downtime, rounded to the nearest second</caption>
+      <thead>
+        <tr>
+          <th scope="col">Uptime</th>
+          {CHART_PERIODS.map((period) => <th scope="col">{period.label}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr class={row.highlight ? "chart-highlight" : undefined}>
+            <th scope="row">{row.highlight ? <strong>{row.percent}%</strong> : `${row.percent}%`}</th>
+            {row.cells.map((cell) => <td>{row.highlight ? <strong>{cell}</strong> : cell}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Values are rounded to the nearest second. A leap year has 366 days, which adds about 0.3% to the yearly figures.</p>
+</section>
+<section id="work-it-out">
+  <h2>How to work it out yourself</h2>
+  <ol>
+    <li>Write the period in minutes: 1 day = 1,440; 1 week = 10,080; 30 days = 43,200; 31 days = 44,640; 365 days = 525,600.</li>
+    <li>Work out the share you did not promise: 100% − uptime %. For 99.9%, that is 0.1%, or 0.001.</li>
+    <li>Multiply. For 99.9% of a 30-day month: 43,200 × 0.001 = 43.2 minutes = 43 minutes 12 seconds.</li>
+  </ol>
+  <p>For any other percentage or period, use the <a href="/tools/sla-calculator/">uptime and downtime calculator</a>. It also works backwards: enter minutes of downtime and it gives the percentage. It runs in your browser.</p>
+</section>
+<section id="share-chart">
+  <h2>Share this chart</h2>
+  <p>The image is free to share or use on your own page, with credit to StatusHelm and a link to this page. To put it on your page, copy this code:</p>
+  <CopySnippet code={chartShareHtml} label="Copy embed code" />
+</section>

@@ -223,6 +223,10 @@ export const guides: Guide[] = [
     h1: "What an uptime percentage means",
     description: "How to turn 99.9% and the other common targets into minutes of downtime, and what a monitor's percentage is not.",
     lede: "A percentage hides the clock. 99.9% of a 30-day month is 43.2 minutes. That is the whole allowance, for the whole site, for the whole month.",
+    links: [
+      { href: "/tools/sla-calculator/", label: "Uptime and downtime calculator" },
+      { href: "#chart", label: "Downtime chart" },
+    ],
     sections: [
       {
         h: "The arithmetic",
@@ -247,6 +251,7 @@ export const guides: Guide[] = [
     ],
     tableTitle: "Where the calculator and the monitors fit",
     collectionSlug: "free-hosted-uptime",
+    alsoCheckSlugs: ["sla-calculator"],
     related: ["set-up-free-uptime-monitoring", "make-a-status-page", "write-an-incident-note"],
   },
   {
