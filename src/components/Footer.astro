@@ -1,5 +1,6 @@
 ---
 import { affiliateDisclosure, contactEmail, siteName, sites } from "../config";
+const isHome = Astro.url.pathname === "/";
 const links: [string, string][] = [
   ["/tools/", "Tools"],
   ["/guides/", "Guides"],
@@ -31,5 +32,10 @@ const links: [string, string][] = [
       ))}
     </ul>
     <p class="fine">{siteName} · Checks run in your browser. No account. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.</p>
+    {isHome && (
+      <p class="peerpush-badge">
+        <a href="https://peerpush.com/p/statushelm" target="_blank" rel="noopener"><img src="https://peerpush.com/p/statushelm/badge.png" alt="StatusHelm on PeerPush" width="230" height="65" loading="lazy" style="width: 230px; max-width: 100%; height: auto;"></a>
+      </p>
+    )}
   </div>
 </footer>

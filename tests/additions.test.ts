@@ -70,4 +70,15 @@ describe("approved page additions", () => {
     assert.doesNotMatch(headers, /X-Frame-Options/i);
     assert.doesNotMatch(headers, /frame-ancestors/i);
   });
+
+  it("shows the PeerPush badge on the homepage footer and explains it on the privacy page", () => {
+    const footer = readFileSync("src/components/Footer.astro", "utf8");
+    assert.match(footer, /Astro\.url\.pathname === "\/"/);
+    assert.match(footer, /https:\/\/peerpush\.com\/p\/statushelm"/);
+    assert.match(footer, /https:\/\/peerpush\.com\/p\/statushelm\/badge\.png/);
+    assert.match(footer, /alt="StatusHelm on PeerPush"/);
+    const privacy = readFileSync("src/pages/privacy.astro", "utf8");
+    assert.match(privacy, /homepage loads a badge image from PeerPush/);
+    assert.match(privacy, /IP address and browser information/);
+  });
 });
